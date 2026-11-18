@@ -1,0 +1,78 @@
+const projects = [
+  {
+    id: "arisu-sakayanagi",
+    title: "Arisu-Sakayanagi",
+    description:
+      "WhatsApp bot berbasis custom Baileys fork dengan arsitektur plugin ESM, fitur RPG, dan sistem database lowdb.",
+    language: "Node.js",
+    tags: ["Node.js", "Baileys", "WhatsApp Bot", "ESM"],
+    github: "https://github.com/NimzzAI/Arisu-Sakayanagi",
+    featured: true,
+  },
+  {
+    id: "whatsapp-pastebin",
+    title: "WA-Pastebin",
+    description:
+      "Halaman pastebin multi-bahasa untuk berbagi dan mengunduh kode, dibuat khusus untuk kebutuhan sharing snippet bot.",
+    language: "Next.js",
+    tags: ["Next.js", "JavaScript", "Tools"],
+    github: "https://github.com/NimzzAI",
+    featured: true,
+  },
+  {
+    id: "rest-api-platform",
+    title: "REST API Platform",
+    description:
+      "Platform REST API dinamis di atas Cloudflare Workers dengan endpoint tersimpan di Supabase dan dashboard admin.",
+    language: "JavaScript",
+    tags: ["Cloudflare Workers", "Supabase", "JavaScript"],
+    github: "https://github.com/NimzzAI",
+    featured: true,
+  },
+];
+
+// Tambahkan project manual di sini. Simpan gambar di public/projects/ lalu pakai path seperti "/projects/tugas.png".
+export const manualProjects = [
+  {
+    id: "kalkulator-bangun-datar",
+    title: "Kalkulator Luas Bangun Datar",
+    description:
+      "Aplikasi kalkulator interaktif untuk menghitung luas berbagai jenis bangun datar (persegi, segitiga, lingkaran, trapesium, jajar genjang, dll) secara instan dan akurat.",
+    language: "JavaScript",
+    image: "/projects/calculator-preview.png",
+    imageAlt: "Preview Kalkulator Luas Bangun Datar",
+    tags: ["JavaScript", "HTML5", "CSS3", "Calculator", "Tools"],
+    href: "/calculator/index.html",
+    featured: true,
+  },
+];
+
+export function getPortfolioProjects(githubProjects) {
+  const sourceProjects = githubProjects.length > 0 ? githubProjects : projects;
+  const seen = new Set();
+
+  return [...manualProjects, ...sourceProjects].filter((project) => {
+    const keys = [
+      project.id && `id:${project.id}`,
+      project.github && `github:${project.github}`,
+    ].filter(Boolean);
+
+    if (keys.some((key) => seen.has(key))) return false;
+    keys.forEach((key) => seen.add(key));
+    return true;
+  });
+}
+
+export function getFeaturedProjects(githubProjects) {
+  const portfolioProjects = getPortfolioProjects(githubProjects);
+  const manualFeatured = portfolioProjects.filter(
+    (project) => manualProjects.includes(project) && project.featured,
+  );
+  const otherProjects = portfolioProjects.filter(
+    (project) => !manualProjects.includes(project),
+  );
+
+  return [...manualFeatured, ...otherProjects].slice(0, 3);
+}
+
+export default projects;

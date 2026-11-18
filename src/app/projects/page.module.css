@@ -1,0 +1,35 @@
+.page {
+  padding-top: calc(var(--nav-height) + 32px);
+  padding-bottom: var(--section-padding-mobile);
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: calc(var(--nav-height) + 80px);
+    padding-bottom: var(--section-padding);
+  }
+}
+
+.header {
+  margin-bottom: 64px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

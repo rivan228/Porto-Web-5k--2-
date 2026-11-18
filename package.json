@@ -1,0 +1,35 @@
+{
+  "name": "nimzz-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000 -H 0.0.0.0",
+    "dev:webpack": "next dev -p 3000 -H 0.0.0.0 --no-turbopack",
+    "build": "next build",
+    "build:webpack": "next build --no-turbopack",
+    "start": "node server.js",
+    "start:next": "next start -H 0.0.0.0",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@google/genai": "^2.24.0",
+    "@pixi/unsafe-eval": "^6.5.10",
+    "@upstash/redis": "^1.34.3",
+    "framer-motion": "^12",
+    "lenis": "^1",
+    "next": "16.2.2",
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-github-calendar": "^5.0.5",
+    "react-markdown": "^10.1.0",
+    "react-syntax-highlighter": "^16.1.1",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "16.2.2"
+  }
+}

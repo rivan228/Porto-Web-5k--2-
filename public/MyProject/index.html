@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9eef2">
+    <title>Kalkulator Luas Bangun Datar</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #172a3a;
+            --muted: #647585;
+            --line: #d7e0e6;
+            --paper: #fff;
+            --canvas: #e9eef2;
+            --blue: #176b87;
+            --blue-dark: #10536b;
+            --amber: #f0ad54;
+            --display: #173448;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 20px;
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+            background-color: var(--canvas);
+            background-image: linear-gradient(#dce4e9 1px, transparent 1px), linear-gradient(90deg, #dce4e9 1px, transparent 1px);
+            background-size: 28px 28px;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        button, input, select { font: inherit; }
+
+        .calculator {
+            width: min(100%, 470px);
+            overflow: hidden;
+            background: var(--paper);
+            border: 1px solid #d5dfe5;
+            border-radius: 18px;
+            box-shadow: 0 18px 48px rgb(23 42 58 / 12%), 0 2px 6px rgb(23 42 58 / 5%);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 22px 26px 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .device-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            flex: 0 0 auto;
+            color: var(--blue);
+            background: #e8f2f5;
+            border: 1px solid #d6e7ec;
+            border-radius: 11px;
+        }
+
+        .device-mark svg { width: 21px; height: 21px; }
+
+        h1 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 650;
+            letter-spacing: -0.02em;
+        }
+
+        .topbar p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .screen {
+            min-height: 126px;
+            margin: 20px 22px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #f5f8fa;
+            background: var(--display);
+            border-radius: 12px;
+            box-shadow: inset 0 1px 3px rgb(0 0 0 / 14%);
+        }
+
+        .screen-label {
+            color: #b7cbd4;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+        }
+
+        .screen-result {
+            display: flex;
+            align-items: baseline;
+            justify-content: flex-end;
+            gap: 8px;
+            min-width: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #result-value {
+            overflow: hidden;
+            color: #fff;
+            font-size: clamp(32px, 10vw, 46px);
+            font-weight: 550;
+            letter-spacing: -0.055em;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        #result-unit {
+            flex: 0 0 auto;
+            color: #f0ad54;
+            font-size: 14px;
+        }
+
+        #result-value.is-placeholder {
+            color: #89a0ac;
+            font-weight: 400;
+        }
+
+        .formula {
+            min-height: 17px;
+            margin-top: 6px;
+            color: #b7cbd4;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        form { padding: 0 22px 22px; }
+
+        .field { margin-bottom: 16px; }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        select, input {
+            width: 100%;
+            min-height: 46px;
+            padding: 0 13px;
+            color: var(--ink);
+            background: #fbfcfd;
+            border: 1px solid #cbd6dd;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 140ms ease, box-shadow 140ms ease;
+        }
+
+        select { cursor: pointer; }
+
+        select:focus-visible, input:focus-visible, button:focus-visible {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgb(23 107 135 / 18%);
+        }
+
+        .measurements {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field[hidden] { display: none; }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            min-height: 46px;
+            padding: 0 16px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 650;
+            transition: background-color 140ms ease, transform 140ms ease;
+        }
+
+        button:active { transform: translateY(1px); }
+
+        .calculate {
+            color: white;
+            background: var(--blue);
+        }
+
+        .calculate:hover { background: var(--blue-dark); }
+
+        .clear {
+            color: var(--muted);
+            background: white;
+            border-color: var(--line);
+        }
+
+        .clear:hover { background: #f2f6f8; }
+
+        @media (max-width: 420px) {
+            body { padding: 18px 12px; }
+            .topbar { padding-right: 20px; padding-left: 20px; }
+            .screen { margin-right: 16px; margin-left: 16px; }
+            form { padding-right: 16px; padding-left: 16px; }
+            .measurements { grid-template-columns: 1fr; gap: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="calculator" aria-labelledby="page-title">
+        <header class="topbar">
+            <span class="device-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="3" width="14" height="18" rx="2.5"></rect>
+                    <path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path>
+                </svg>
+            </span>
+            <div>
+                <h1 id="page-title">Kalkulator luas</h1>
+                <p>Hitung luas bangun datar</p>
+            </div>
+        </header>
+
+        <section class="screen" aria-label="Hasil perhitungan" aria-live="polite" aria-atomic="true">
+            <span class="screen-label">Luas bangun</span>
+            <div class="screen-result">
+                <output id="result-value" class="is-placeholder" for="ukuran1 ukuran2">—</output>
+                <span id="result-unit">satuan²</span>
+            </div>
+            <div class="formula" id="formula">Pilih bangun dan masukkan ukurannya</div>
+        </section>
+
+        <form id="area-form">
+            <div class="field">
+                <label for="bangun">Bangun datar</label>
+                <select id="bangun" name="bangun">
+                    <option value="segitiga">Segitiga</option>
+                    <option value="persegi-panjang">Persegi panjang</option>
+                    <option value="persegi">Persegi</option>
+                    <option value="jajar-genjang">Jajar genjang</option>
+                    <option value="layang-layang">Layang-layang</option>
+                    <option value="belah-ketupat">Belah ketupat</option>
+                </select>
+            </div>
+
+            <div class="measurements">
+                <div class="field">
+                    <label id="ukuran1-label" for="ukuran1">Alas</label>
+                    <input id="ukuran1" name="ukuran1" type="number" min="0" step="any" inputmode="decimal" placeholder="Contoh: 12" required>
+                </div>
+                <div class="field" id="ukuran2-field">
+                    <label id="ukuran2-label" for="ukuran2">Tinggi</label>
+                    <input id="ukuran2" name="ukuran2" type="number" min="0" step="any" inputmode="decimal" placeholder="Contoh: 8" required>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="calculate" type="submit">Hitung luas</button>
+                <button class="clear" type="reset">Bersihkan</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        const shapes = {
+            segitiga: {
+                first: "Alas",
+                second: "Tinggi",
+                formula: (a, b) => 0.5 * a * b,
+                formulaText: "½ × alas × tinggi"
+            },
+            "persegi-panjang": {
+                first: "Panjang",
+                second: "Lebar",
+                formula: (a, b) => a * b,
+                formulaText: "panjang × lebar"
+            },
+            persegi: {
+                first: "Panjang sisi",
+                formula: a => a * a,
+                formulaText: "sisi × sisi"
+            },
+            "jajar-genjang": {
+                first: "Alas",
+                second: "Tinggi",
+                formula: (a, b) => a * b,
+                formulaText: "alas × tinggi"
+            },
+            "layang-layang": {
+                first: "Diagonal 1",
+                second: "Diagonal 2",
+                formula: (a, b) => 0.5 * a * b,
+                formulaText: "½ × diagonal 1 × diagonal 2"
+            },
+            "belah-ketupat": {
+                first: "Diagonal 1",
+                second: "Diagonal 2",
+                formula: (a, b) => 0.5 * a * b,
+                formulaText: "½ × diagonal 1 × diagonal 2"
+            }
+        };
+
+        const form = document.querySelector("#area-form");
+        const shapeSelect = document.querySelector("#bangun");
+        const firstInput = document.querySelector("#ukuran1");
+        const secondInput = document.querySelector("#ukuran2");
+        const secondField = document.querySelector("#ukuran2-field");
+        const firstLabel = document.querySelector("#ukuran1-label");
+        const secondLabel = document.querySelector("#ukuran2-label");
+        const resultValue = document.querySelector("#result-value");
+        const resultUnit = document.querySelector("#result-unit");
+        const formula = document.querySelector("#formula");
+        const numberFormat = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 8 });
+
+        function clearResult(message) {
+            resultValue.value = "—";
+            resultValue.textContent = "—";
+            resultValue.classList.add("is-placeholder");
+            resultUnit.textContent = "satuan²";
+            formula.textContent = message;
+        }
+
+        function updateShape() {
+            const shape = shapes[shapeSelect.value];
+            firstLabel.textContent = shape.first;
+            secondField.hidden = !shape.second;
+            secondInput.required = Boolean(shape.second);
+            secondInput.disabled = !shape.second;
+            if (shape.second) secondLabel.textContent = shape.second;
+            clearResult("Masukkan ukuran lalu hitung");
+        }
+
+        shapeSelect.addEventListener("change", updateShape);
+
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+
+            const shape = shapes[shapeSelect.value];
+            const first = firstInput.valueAsNumber;
+            const second = shape.second ? secondInput.valueAsNumber : 0;
+            const result = shape.formula(first, second);
+
+            if (!Number.isFinite(result)) {
+                clearResult("Hasil terlalu besar untuk dihitung");
+                return;
+            }
+
+            resultValue.value = String(result);
+            resultValue.textContent = numberFormat.format(result);
+            resultValue.classList.remove("is-placeholder");
+            resultUnit.textContent = "satuan²";
+            formula.textContent = shape.formulaText;
+        });
+
+        form.addEventListener("reset", () => {
+            requestAnimationFrame(() => {
+                shapeSelect.value = "segitiga";
+                updateShape();
+                firstInput.value = "";
+                secondInput.value = "";
+                clearResult("Pilih bangun dan masukkan ukurannya");
+            });
+        });
+
+        updateShape();
+        clearResult("Pilih bangun dan masukkan ukurannya");
+    </script>
+</body>
+</html>

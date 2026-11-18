@@ -1,0 +1,6 @@
+{
+  "name": "Rivan Portfolio",
+  "description": "Portofolio modern karya Rivan dengan showcase proyek real-time GitHub, asisten AI Aiko, dan Live2D interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
