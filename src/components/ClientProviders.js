@@ -8,6 +8,7 @@ import SmoothScroll from "./SmoothScroll";
 import ScrollProgress from "./ScrollProgress";
 import PageTransition from "./PageTransition";
 import { ThemeProvider } from "./ThemeProvider";
+import SiteSettingsProvider from "./SiteSettingsProvider";
 import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
 
@@ -35,6 +36,7 @@ export default function ClientProviders({ children }) {
 
   return (
     <ThemeProvider>
+    <SiteSettingsProvider>
     <SmoothScroll>
       <ScrollProgress />
       {pathname !== "/aiko" && <Navbar />}
@@ -72,6 +74,7 @@ export default function ClientProviders({ children }) {
 
       {pathname !== "/aiko" && <Footer />}
     </SmoothScroll>
+    </SiteSettingsProvider>
     </ThemeProvider>
   );
 }

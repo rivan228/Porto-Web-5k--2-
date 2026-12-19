@@ -1,27 +1,28 @@
-# Panduan Pasang Konten Dinamis Portofolio
+# Panduan Pasang Konten Dinamis + Setting Website
 
-## 1. Website
-Upload/extract isi zip ini ke root repo portofolio (timpa file yang sama), lalu commit/push ke branch production Vercel.
+## Website (sekali saja)
+1. Kirim `porto-konten-dinamis-v2.zip` ke bot, reply `.ghpush rivan228/Porto-Web-5k--2-`, cek preview, `.ghpush confirm`. Vercel deploy sendiri dari `main`.
+2. Env Vercel (tidak ada env baru): `PROJECT_API_TOKEN`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`. Kalau Upstash sudah ada buat rate limiter, jangan ditimpa.
+3. Refresh website. Setting baru dari bot tampil tanpa deploy ulang; metadata/judul tab mengikuti setting dengan jeda cache halaman statis maksimal ±1 menit.
 
-Di Vercel > Settings > Environment Variables isi:
-- `UPSTASH_REDIS_REST_URL`
-- `UPSTASH_REDIS_REST_TOKEN`
-- `PROJECT_API_TOKEN` (acak panjang, buat sendiri)
+## Plugin bot (folder portofolio)
+1. Extract `plugin-portofolio.zip` ke root bot, atau `.gantifile plugins/portofolio/portofolio.js`. Hot-reload.
+2. Hapus/rename `plugins/owner/addproject.js` lama jadi `addproject.js.bak` supaya command tidak bentrok (semua command lama pindah ke folder portofolio).
+3. `.env` panel: `PROJECT_API_TOKEN` sama persis dengan Vercel.
 
-Lalu redeploy. Cek `https://rpan.biz.id/sertifikat` dan `https://rpan.biz.id/cv` terbuka.
+## Command utama
+- `.setsite nama Rivan` · `.setsite bio ...` · `.setsite role ...` · `.setsite avatar <url>` · `.setsite github rivan228` · `.setsite instagram @...` · `.setsite whatsapp 628...` · `.setsite email ...` · `.setsite lokasi ...` · `.setsite aksen #f59e0b`
+- `.siteinfo` / `.siteinfo skill` / `.siteinfo pengalaman` / `.siteinfo kontak`
+- `.addskill Nama | kategori | deskripsi | icon` · `.delskill <nomor/nama>`
+- `.addpengalaman periode | jabatan | tempat | deskripsi`
+- `.addpendidikan periode | judul | institusi | deskripsi`
+- `.addlayanan judul | deskripsi | label | icon` · `.addfaq pertanyaan | jawaban`
+- `.addproject ...` · `.addsertifikat ...` · `.setcv ...` (seperti sebelumnya)
+- `.resetsite nama` reset satu field · `.resetsite semua` reset semua setting ke bawaan
 
-## 2. Bot
-Di `.env` panel bot tambahkan token yang sama:
-`PROJECT_API_TOKEN=token_yang_sama_dengan_vercel`
-
-Pasang plugin: reply file addproject.js ke bot dengan `.gantifile plugins/owner/addproject.js` (hot-reload).
-
-## 3. Pakai
-- `.addproject Nama | deskripsi | link | tag1,tag2`
-- `.addsertifikat Nama | penerbit | 2026-12-19 | link`
-- `.setcv Judul CV | ringkasan | link-file-cv`
-- `.listkonten`
-- `.delkonten project <slug>` / `.delkonten sertifikat <slug>`
-
-Project baru langsung punya halaman `https://rpan.biz.id/project/<slug>` tanpa deploy ulang.
-Token jangan dikirim di chat.
+## Backup — apa saja yang ke-backup
+- `.backupkonten`: file JSON isi Redis saja (project, sertifikat, CV, setting site termasuk skills/pengalaman/FAQ). Restore reply JSON itu `.restorekonten` → `.restorekonten confirm`.
+- `.backuppribadi`: zip RAHASIA seluruh panel bot apa adanya (.env, config, database, session, semua plugin/src/case/data/assets) + `konten-website.json`; dibuang hanya sampah (node_modules, .npm/cache/tmp/log, backup zip lama, file temp). Split per ±40 MB bila besar. `--nosession` bila session tidak mau ikut.
+- `.backupsc` bot: script bot saja, TIDAK mencakup .env dan TIDAK mencakup isi Redis website.
+- Repo website aman di GitHub. Env Vercel/panel tidak ikut backup mana pun selain `.backuppribadi` (.env panel); env Vercel catat manual di tempat aman.
+- Restore script dari backup pribadi: extract semua bagian zip ke panel, `npm install`, jalankan bot. Konten website restore terpisah dari `konten-website.json` di dalam zip.

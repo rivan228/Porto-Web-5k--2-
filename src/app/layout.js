@@ -2,75 +2,55 @@ import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
 const Analytics = () => null;
 import config from "@/lib/config";
+import { getSiteSettingsSafe } from "@/lib/siteSettings";
 
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-  themeColor: "#090a10",
-};
+export async function generateViewport() {
+  const site = await getSiteSettingsSafe();
+  return {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+    themeColor: site.accent || "#090a10",
+  };
+}
 
-export const metadata = {
-  metadataBase: new URL(config.siteUrl),
-  title: {
-    template: "%s",
-    default: `${config.name} — Modern Developer Portfolio Showcase`,
-  },
-  description:
-    "Portofolio Modern Developer & WhatsApp Bot Engineer — Pelajar TKJ & Fullstack Bot Engineer.",
-  keywords: [
-    "developer",
-    "portofolio",
-    "devportfolio",
-    "whatsapp bot",
-    "baileys",
-    "javascript",
-    "typescript",
-    "nextjs",
-  ],
-  authors: [{ name: config.name }],
-  creator: config.name,
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "32x32" },
-      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
-  },
-  openGraph: {
-    title: `${config.name} — Modern Developer Portfolio`,
-    description:
-      "Portofolio Modern Developer & WhatsApp Bot Engineer — Pelajar TKJ & Fullstack Bot Engineer.",
-    url: config.siteUrl,
-    siteName: `Portofolio ${config.name}`,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `Pratinjau portofolio ${config.name}`,
-      },
-    ],
-    locale: "id_ID",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${config.name} — Modern Developer Portfolio`,
-    description:
-      "Portofolio Modern Developer & WhatsApp Bot Engineer — Pelajar TKJ & Fullstack Bot Engineer.",
-    images: ["/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export async function generateMetadata() {
+  const site = await getSiteSettingsSafe();
+  return {
+    metadataBase: new URL(config.siteUrl),
+    title: { template: "%s", default: site.title },
+    description: site.description,
+    keywords: ["developer", "portofolio", site.name, "whatsapp bot", "baileys", "javascript", "typescript", "nextjs"],
+    authors: [{ name: site.name }],
+    creator: site.name,
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon.png", type: "image/png", sizes: "32x32" },
+        { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+        { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      ],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+      shortcut: "/favicon.ico",
+    },
+    openGraph: {
+      title: site.title,
+      description: site.description,
+      url: config.siteUrl,
+      siteName: `Portofolio ${site.name}`,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `Pratinjau portofolio ${site.name}` }],
+      locale: "id_ID",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: site.title,
+      description: site.description,
+      images: ["/og-image.png"],
+    },
+    robots: { index: true, follow: true },
+  };
+}
 
 import { Suspense } from "react";
 import { getProjects } from "@/lib/github";
@@ -83,15 +63,16 @@ async function ProjectPrefetcher() {
   return null;
 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const site = await getSiteSettingsSafe();
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: config.fullName,
-    alternateName: config.name,
+    name: site.fullName,
+    alternateName: site.name,
     url: config.siteUrl,
     image: `${config.siteUrl}/og-image.png`,
-    jobTitle: "Pelajar & Pengembang WhatsApp Bot",
+    jobTitle: site.role,
     description:
       "Developer asal Indonesia dan pelajar SMK jurusan Teknik Komputer dan Jaringan (TKJ), fokus pada pengembangan WhatsApp bot, automasi, dan aplikasi web.",
     nationality: {
@@ -110,24 +91,20 @@ export default function RootLayout({ children }) {
       "Pengembangan Web",
     ],
     knowsLanguage: ["id", "en"],
-    sameAs: [
-      config.contact.github.href,
-      config.contact.whatsappChannel.href,
-      config.contact.telegram.href,
-    ],
+    sameAs: [site.github, site.instagram, site.whatsappChannel, site.telegram].filter(Boolean),
   };
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: `Portofolio ${config.name}`,
+    name: `Portofolio ${site.name}`,
     url: config.siteUrl,
     description:
       "Portofolio Rivan — pelajar TKJ yang menyukai penyuntingan dan pengembangan WhatsApp bot.",
     inLanguage: "id-ID",
     author: {
       "@type": "Person",
-      name: config.fullName,
+      name: site.fullName,
     },
   };
 

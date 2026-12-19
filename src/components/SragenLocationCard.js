@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import styles from "./SragenLocationCard.module.css";
-import config from "@/lib/config";
+import { useSiteSettings } from "./SiteSettingsProvider";
 
 export default function SragenLocationCard() {
+  const site = useSiteSettings();
   const [timeStr, setTimeStr] = useState("");
   const [greeting, setGreeting] = useState("WIB · UTC+7");
   const [copied, setCopied] = useState(false);
@@ -33,23 +34,23 @@ export default function SragenLocationCard() {
       const hour = parseInt(hourFormatter.format(now), 10);
 
       if (hour >= 5 && hour < 11) {
-        setGreeting("Pagi di Tulungagung 🌅 · Inovasi & Coding");
+        setGreeting(`Pagi di ${site.city} 🌅 · Inovasi & Coding`);
       } else if (hour >= 11 && hour < 15) {
-        setGreeting("Siang di Tulungagung ☀️ · Development & Bot Rig");
+        setGreeting(`Siang di ${site.city} ☀️ · Development & Bot Rig`);
       } else if (hour >= 15 && hour < 18) {
-        setGreeting("Sore di Tulungagung 🌇 · Code Review & Testing");
+        setGreeting(`Sore di ${site.city} 🌇 · Code Review & Testing`);
       } else {
-        setGreeting("Malam di Tulungagung 🌙 · Deep Focus Coding");
+        setGreeting(`Malam di ${site.city} 🌙 · Deep Focus Coding`);
       }
     };
 
     updateTime();
     const timer = setInterval(updateTime, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [site.city]);
 
   const handleCopyAddress = async () => {
-    const fullText = "Tulungagung, Jawa Timur, Indonesia (-8.0658, 111.9034)";
+    const fullText = `${site.location} (-8.0658, 111.9034)`;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(fullText);
@@ -72,7 +73,7 @@ export default function SragenLocationCard() {
       <div className={styles.cardHeader}>
         <div className={styles.statusPill}>
           <span className={styles.radarDot} />
-          <span>Home Base Aktif · Tulungagung</span>
+          <span>Home Base Aktif · {site.city}</span>
         </div>
 
         {/* View Switcher: Interactive Real Map / Radar Telemetry */}
@@ -103,7 +104,7 @@ export default function SragenLocationCard() {
         <div className={styles.realMapContainer}>
           <img
             src={staticMapUrl}
-            alt="Peta lokasi Tulungagung, Jawa Timur"
+            alt={`Peta lokasi ${site.location}`}
             className={styles.mapIframe}
             loading="lazy"
             onLoad={() => setIframeError(false)}
@@ -113,7 +114,7 @@ export default function SragenLocationCard() {
           <div className={styles.mapOverlayHeader}>
             <div className={styles.mapBadge}>
               <i className="fa-solid fa-location-dot" style={{ color: "#ef4444" }} />
-              <span>Tulungagung, Jawa Timur</span>
+              <span>{site.location}</span>
             </div>
             <a
               href="https://maps.google.com/?q=Tulungagung,+Jawa+Timur"
@@ -149,14 +150,13 @@ export default function SragenLocationCard() {
         <div>
           <div className={styles.cityRow}>
             <h3 className={styles.cityTitle}>
-              <span>Kota Tulungagung</span>
+              <span>{site.city}</span>
               <span className={styles.flagIcon}>🇮🇩</span>
             </h3>
-            <span className={styles.regionTag}>Kabupaten Tulungagung</span>
+            <span className={styles.regionTag}>{site.location}</span>
           </div>
           <p className={styles.citySubtitle}>
-            Jawa Timur, Indonesia. Hub regional Tulungagung untuk pusat aktivitas coding,
-            mobile development (Acode & Termux), dan deployment server bot.
+            {site.location}. Hub regional untuk pusat aktivitas coding, mobile development (Acode & Termux), dan deployment server bot.
           </p>
         </div>
 

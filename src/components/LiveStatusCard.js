@@ -4,29 +4,32 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import styles from "./LiveStatusCard.module.css";
 import config from "@/lib/config";
+import { useSiteSettings } from "./SiteSettingsProvider";
 
-const activities = [
-  {
-    label: "CODING",
-    value: config.codingApp.name,
-    detail: "Ngoprek WhatsApp bot dari HP",
-    image: config.codingApp.icon,
-  },
-  {
-    label: "EDITING",
-    value: config.editingApp.name,
-    detail: "Lagi bikin project edit baru",
-    image: config.editingApp.icon,
-  },
-  {
-    label: "STATUS",
-    value: config.status,
-    detail: config.major,
-    icon: "fa-solid fa-graduation-cap",
-  },
-];
 
 export default function LiveStatusCard() {
+  const site = useSiteSettings();
+  const activities = [
+    {
+      label: "CODING",
+      value: config.codingApp.name,
+      detail: "Ngoprek WhatsApp bot dari HP",
+      image: config.codingApp.icon,
+    },
+    {
+      label: "EDITING",
+      value: config.editingApp.name,
+      detail: "Lagi bikin project edit baru",
+      image: config.editingApp.icon,
+    },
+    {
+      label: "STATUS",
+      value: site.role,
+      detail: site.major,
+      icon: "fa-solid fa-graduation-cap",
+    },
+  ];
+  
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -37,8 +40,8 @@ export default function LiveStatusCard() {
   }, []);
 
   const activity = activities[activeIndex];
-  const avatarSrc = config.profile?.avatarUrl || config.avatar;
-  const bannerSrc = config.profile?.bannerUrl;
+  const avatarSrc = site.avatar;
+  const bannerSrc = site.banner;
   const isBannerVideo =
     bannerSrc && /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(bannerSrc);
 
@@ -80,12 +83,12 @@ export default function LiveStatusCard() {
 
         <div className={styles.profileSection}>
           <div className={styles.avatarWrapper}>
-            {config.profile?.avatarUrl ? (
-              <img src={avatarSrc} alt={config.name} className={styles.avatar} />
+            {site.avatar ? (
+              <img src={avatarSrc} alt={site.name} className={styles.avatar} />
             ) : (
               <Image
                 src={avatarSrc}
-                alt={config.name}
+                alt={site.name}
                 width={48}
                 height={48}
                 className={styles.avatar}
@@ -93,8 +96,8 @@ export default function LiveStatusCard() {
             )}
           </div>
           <div className={styles.info}>
-            <p className={styles.name}>{config.name}</p>
-            <p className={styles.customStatus}>{config.tagline}</p>
+            <p className={styles.name}>{site.name}</p>
+            <p className={styles.customStatus}>{site.bio}</p>
           </div>
         </div>
 

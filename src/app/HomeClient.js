@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
 import ProjectCard from "@/components/ProjectCard";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -11,17 +11,10 @@ import ProjectSkeleton from "@/components/ProjectSkeleton";
 import MagneticButton from "@/components/MagneticButton";
 import SragenLocationCard from "@/components/SragenLocationCard";
 import { getFeaturedProjects, toDynamicProjectCard } from "@/lib/data";
-import config from "@/lib/config";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
 import styles from "./page.module.css";
 import { getProjects } from "@/lib/github";
 import { chipColorFor } from "@/lib/chipColor";
-
-const phrases = [
-  "WhatsApp Bot Developer",
-  "Full-Stack Web Enthusiast",
-  "Open Source Contributor",
-  "Automation & Tooling",
-];
 
 const stagger = {
   hidden: {},
@@ -42,6 +35,8 @@ const fadeUp = {
 };
 
 export default function Home() {
+  const site = useSiteSettings();
+  const phrases = useMemo(() => (site.heroPhrases?.length ? site.heroPhrases : [site.role]), [site.heroPhrases, site.role]);
   const [featured, setFeatured] = useState(
     getFeaturedProjects([]),
   );
@@ -90,13 +85,13 @@ export default function Home() {
 
     const timer = setTimeout(handleTyping, typingSpeed);
     return () => clearTimeout(timer);
-  }, [typewriterText, isDeleting, wordIndex, typingSpeed, isSelecting]);
+  }, [typewriterText, isDeleting, wordIndex, typingSpeed, isSelecting, phrases]);
 
   const terminalLines = [
-    { cmd: "whoami", out: `${config.name} — ${config.status}` },
-    { cmd: "location", out: config.location },
-    { cmd: "stack --primary", out: config.languages.slice(0, 4), isChips: true },
-    { cmd: "status", out: "ready for new projects 🚀" },
+    { cmd: "whoami", out: `${site.name} — ${site.role}` },
+    { cmd: "location", out: site.location },
+    { cmd: "stack --primary", out: site.languages.slice(0, 4), isChips: true },
+    { cmd: "status", out: site.heroStatus },
   ];
 
   useEffect(() => {
@@ -180,13 +175,13 @@ export default function Home() {
               <motion.div variants={fadeUp}>
                 <Link href="/about" className={styles.heroBadge} style={{ textDecoration: "none" }}>
                   <span className={styles.badgePulse} />
-                  <span>Tersedia untuk Proyek & Kolaborasi</span>
+                  <span>{site.heroBadge}</span>
                   <span className={styles.badgeArrow}>→</span>
                 </Link>
               </motion.div>
 
               <motion.h1 className={styles.title} variants={fadeUp}>
-                Halo, saya <span className={styles.titleAccent}>{config.name}</span>
+                {site.heroGreeting} <span className={styles.titleAccent}>{site.name}</span>
               </motion.h1>
 
               <motion.h2 className={styles.titleSub} variants={fadeUp}>
@@ -197,7 +192,7 @@ export default function Home() {
               </motion.h2>
 
               <motion.p className={styles.subtitle} variants={fadeUp}>
-                {config.tagline}
+                {site.bio}
               </motion.p>
 
               <motion.div className={styles.ctas} variants={fadeUp}>
@@ -219,11 +214,11 @@ export default function Home() {
                   </Link>
                 </MagneticButton>
                 <a
-                  href={config.contact.github.href}
+                  href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.ctaGithub}
-                  aria-label="GitHub RivanAI"
+                  aria-label="GitHub"
                 >
                   <i className="fa-brands fa-github" aria-hidden="true" />
                   <span>GitHub</span>
@@ -247,7 +242,7 @@ export default function Home() {
                   <span className={styles.dot} data-c="yellow" />
                   <span className={styles.dot} data-c="green" />
                   <span className={styles.terminalTitle}>
-                    {config.name.toLowerCase()}@workspace:~
+                    {site.name.toLowerCase()}@workspace:~
                   </span>
                 </div>
                 <div className={styles.terminalBody}>
@@ -339,10 +334,10 @@ export default function Home() {
               <div style={{ marginBottom: "20px", textAlign: "center" }}>
                 <span className="section-label">Real-Time Telemetry & Location</span>
                 <h2 style={{ fontSize: "1.8rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.02em", margin: "8px 0" }}>
-                  Pusat Operasional Tulungagung, Jawa Timur
+                  Pusat Operasional {site.location}
                 </h2>
                 <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", maxWidth: "560px", margin: "0 auto" }}>
-                  Hub regional Tulungagung untuk riset dan pengembangan bot. Dilengkapi telemetri radar aktif serta tautan peta presisi.
+                  Hub regional {site.city} untuk riset dan pengembangan bot. Dilengkapi telemetri radar aktif serta tautan peta presisi.
                 </p>
               </div>
               <SragenLocationCard />

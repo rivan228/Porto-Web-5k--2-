@@ -6,68 +6,20 @@ import ScrollReveal from "@/components/ScrollReveal";
 import PageTransition from "@/components/PageTransition";
 import MagneticButton from "@/components/MagneticButton";
 import styles from "./page.module.css";
-import config from "@/lib/config";
+import { useSiteSettings } from "@/components/SiteSettingsProvider";
 
-const socials = [
-  {
-    name: "WhatsApp",
-    handle: config.contact.whatsapp.number,
-    href: config.contact.whatsapp.href,
-    icon: "fa-brands fa-whatsapp",
-    desc: "Respons tercepat",
-  },
-  {
-    name: "Telegram",
-    handle: `@${config.contact.telegram.username}`,
-    href: config.contact.telegram.href,
-    icon: "fa-brands fa-telegram",
-    desc: "Chat & file transfer",
-  },
-  {
-    name: "GitHub",
-    handle: `@${config.contact.github.username}`,
-    href: config.contact.github.href,
-    icon: "fa-brands fa-github",
-    desc: "Repository & open source",
-  },
-  {
-    name: "Saluran WhatsApp",
-    handle: "Update & pengumuman",
-    href: config.contact.whatsappChannel.href,
-    icon: "fa-brands fa-whatsapp",
-    desc: "Broadcast channel",
-  },
-];
-
-const faqs = [
-  {
-    question: "Apakah Anda menerima pekerjaan freelance?",
-    answer:
-      "Terbuka untuk kolaborasi skala kecil, terutama seputar bot WhatsApp dan alat otomatisasi. Karena masih pelajar, waktu pengerjaan menyesuaikan jadwal sekolah.",
-  },
-  {
-    question: "Berapa lama biasanya Anda membalas pesan?",
-    answer:
-      "Biasanya dalam 1x24 jam. Paling cepat melalui WhatsApp atau Telegram.",
-  },
-  {
-    question: "Bahasa pemrograman apa yang Anda kuasai?",
-    answer:
-      "TypeScript, Next.js, JavaScript, Python, dan PHP. Semua dikerjakan langsung dari ponsel menggunakan Acode dan Termux.",
-  },
-  {
-    question: "Layanan apa saja yang Anda tawarkan?",
-    answer:
-      "Fokus utama pada pengembangan WhatsApp bot (Baileys), otomatisasi sederhana, dan sedikit penyuntingan video menggunakan Alight Motion.",
-  },
-  {
-    question: "Apakah ada dukungan setelah proyek selesai?",
-    answer:
-      "Tersedia bantuan dasar untuk perbaikan bug ringan setelah proyek selesai, sesuai kesepakatan di awal.",
-  },
-];
 
 export default function Contact() {
+  const site = useSiteSettings();
+  const socials = [
+    site.whatsapp && { name: "WhatsApp", handle: site.whatsapp.replace("https://wa.me/", "+"), href: site.whatsapp, icon: "fa-brands fa-whatsapp", desc: "Respons tercepat" },
+    site.telegram && { name: "Telegram", handle: `@${site.telegram.split("/").filter(Boolean).pop()}`, href: site.telegram, icon: "fa-brands fa-telegram", desc: "Chat & file transfer" },
+    site.github && { name: "GitHub", handle: `@${site.github.split("/").filter(Boolean).pop()}`, href: site.github, icon: "fa-brands fa-github", desc: "Repository & open source" },
+    site.instagram && { name: "Instagram", handle: `@${site.instagram.split("/").filter(Boolean).pop()}`, href: site.instagram, icon: "fa-brands fa-instagram", desc: "Foto & update" },
+    site.email && { name: "Email", handle: site.email, href: `mailto:${site.email}`, icon: "fa-solid fa-envelope", desc: "Pesan formal" },
+    site.whatsappChannel && { name: "Saluran WhatsApp", handle: "Update & pengumuman", href: site.whatsappChannel, icon: "fa-brands fa-whatsapp", desc: "Broadcast channel" },
+  ].filter(Boolean);
+  const faqs = site.faqs;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -180,7 +132,7 @@ export default function Contact() {
         >
           <div className={styles.header}>
             <p className="section-label">Kontak</p>
-            <h1 className="section-title">Mari Terhubung.</h1>
+            <h1 className="section-title">{site.contactTitle}</h1>
             <p className={styles.metaLine}>
               SALURAN KOMUNIKASI · JALUR LANGSUNG · RESPONS ~24JAM
             </p>
@@ -189,7 +141,7 @@ export default function Contact() {
                 <span className={styles.statusDot} />
               </span>
               <span className={styles.statusText}>
-                Available for freelance work
+                {site.contactStatus}
               </span>
             </div>
           </div>
@@ -236,7 +188,7 @@ export default function Contact() {
                     >
                       <div className={styles.text}>
                         <p>
-                          Memiliki ide proyek, ingin berkolaborasi, atau sekadar menyapa? Silakan hubungi langsung, saya selalu terbuka untuk berdiskusi seputar pengkodean atau bot WhatsApp.
+                          {site.contactIntro}
                         </p>
                       </div>
 
@@ -303,10 +255,10 @@ export default function Contact() {
                             </span>
                             <div>
                               <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--text-primary)" }}>
-                                Tulungagung, Jawa Timur, Indonesia
+                                {site.location}
                               </div>
                               <div style={{ fontSize: "0.72rem", color: "var(--text-tertiary)", fontFamily: "var(--font-mono)" }}>
-                                Kabupaten Tulungagung · Jawa Timur · WIB (UTC+7)
+                                {site.city} · WIB (UTC+7)
                               </div>
                             </div>
                           </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Navbar.module.css";
-import config from "@/lib/config";
+import { useSiteSettings } from "./SiteSettingsProvider";
 import { useTheme } from "./ThemeProvider";
 
 const links = [
@@ -24,6 +24,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const { theme, toggleTheme, mounted } = useTheme();
+  const site = useSiteSettings();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,13 +46,13 @@ export default function Navbar() {
         <div className={styles.inner}>
           <Link href="/" className={styles.logo}>
             <img
-              src={config.logoUrl}
-              alt={config.name}
+              src={site.logo}
+              alt={site.name}
               className={styles.logoIcon}
               width={28}
               height={28}
             />
-            <span>{config.name}</span>
+            <span>{site.name}</span>
           </Link>
 
           <nav className={styles.nav}>
@@ -68,14 +69,14 @@ export default function Navbar() {
 
           <div className={styles.actions}>
             <a
-              href={config.contact.github.href}
+              href={site.github}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.githubBtn}
               aria-label="GitHub Profile"
             >
               <i className="fa-brands fa-github" aria-hidden="true" />
-              <span>RivanAI</span>
+              <span>{site.handle}</span>
             </a>
 
             <button
@@ -141,14 +142,14 @@ export default function Navbar() {
               style={{ display: "flex", gap: "12px", marginTop: "16px" }}
             >
               <a
-                href={config.contact.github.href}
+                href={site.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.githubBtn}
                 style={{ display: "inline-flex" }}
               >
                 <i className="fa-brands fa-github" aria-hidden="true" />
-                <span>GitHub RivanAI</span>
+                <span>GitHub {site.handle}</span>
               </a>
             </motion.div>
           </motion.div>
