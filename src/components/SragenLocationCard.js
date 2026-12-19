@@ -63,9 +63,7 @@ export default function SragenLocationCard() {
     }
   };
 
-  // Tulungagung Coordinates (-8.0658, 111.9034)
-  const staticMapUrl =
-    "https://staticmap.openstreetmap.de/staticmap.php?center=-8.0658,111.9034&zoom=13&size=900x350&maptype=mapnik";
+  const embedMapUrl = `https://www.google.com/maps?q=${encodeURIComponent(site.location)}&z=13&output=embed`;
 
   return (
     <div className={styles.locationCard}>
@@ -102,14 +100,16 @@ export default function SragenLocationCard() {
       {/* Map Graphic / Real Map Embed */}
       {mapMode === "interactive" && !iframeError ? (
         <div className={styles.realMapContainer}>
-          <img
-            src={staticMapUrl}
-            alt={`Peta lokasi ${site.location}`}
+          <iframe
+            src={embedMapUrl}
+            title={`Peta lokasi ${site.location}`}
             className={styles.mapIframe}
             loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
             onLoad={() => setIframeError(false)}
             onError={() => setIframeError(true)}
-            style={{ objectFit: "cover" }}
+            style={{ border: 0 }}
           />
           <div className={styles.mapOverlayHeader}>
             <div className={styles.mapBadge}>

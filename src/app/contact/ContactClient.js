@@ -286,19 +286,20 @@ export default function Contact() {
                           </a>
                         </div>
 
-                        {/* Real OpenStreetMap Static Map */}
-                        <div style={{ position: "relative", width: "100%", height: "180px", background: "var(--bg-secondary)" }}>
-                          <img
-                            src="https://staticmap.openstreetmap.de/staticmap.php?center=-8.0658,111.9034&zoom=13&size=900x350&maptype=mapnik"
-                            alt="Peta lokasi Tulungagung, Jawa Timur"
+                        {/* Google Maps Embed */}
+                        <div style={{ position: "relative", width: "100%", height: "220px", background: "var(--bg-secondary)" }}>
+                          <iframe
+                            src={`https://www.google.com/maps?q=${encodeURIComponent(site.location)}&z=13&output=embed`}
+                            title={`Peta lokasi ${site.location}`}
                             style={{
                               width: "100%",
                               height: "100%",
                               display: "block",
-                              objectFit: "cover",
-                              filter: "contrast(1.05) saturate(1.1)",
+                              border: 0,
                             }}
                             loading="lazy"
+                            allowFullScreen
+                            referrerPolicy="no-referrer-when-downgrade"
                           />
                         </div>
                       </div>
