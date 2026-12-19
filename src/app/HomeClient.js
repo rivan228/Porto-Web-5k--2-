@@ -10,7 +10,7 @@ import ProjectSkeleton from "@/components/ProjectSkeleton";
 
 import MagneticButton from "@/components/MagneticButton";
 import SragenLocationCard from "@/components/SragenLocationCard";
-import { getFeaturedProjects } from "@/lib/data";
+import { getFeaturedProjects, toDynamicProjectCard } from "@/lib/data";
 import config from "@/lib/config";
 import styles from "./page.module.css";
 import { getProjects } from "@/lib/github";
@@ -100,24 +100,62 @@ export default function Home() {
   ];
 
   useEffect(() => {
+    // Key cache baru: cache lama "featured_repos" (isi + formatnya beda,
+    // belum ada project dinamis) sengaja tidak dipakai lagi.
+    const CACHE_KEY = "featured_projects_v2";
+
+    async function fetchDynamicFeatured() {
+      try {
+        const res = await fetch("/api/projects", { cache: "no-store" });
+        if (!res.ok) return [];
+        const data = await res.json().catch(() => null);
+        if (!data?.success || !Array.isArray(data.projects)) return [];
+        return data.projects
+          .filter((project) => project.featured)
+          .map(toDynamicProjectCard);
+      } catch {
+        // API/Redis belum siap: featured tetap tampil dari data lama.
+        return [];
+      }
+    }
+
     async function fetchFeatured() {
       try {
-        const cached = sessionStorage.getItem("featured_repos");
+        const cached = sessionStorage.getItem(CACHE_KEY);
         if (cached) {
-          setFeatured(getFeaturedProjects(JSON.parse(cached)));
-          setIsLoading(false);
-          return;
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            // Tampilkan cache dulu biar tidak kedip skeleton, lalu tetap
+            // ambil data segar di bawah supaya project dinamis yang baru
+            // ditambah ikut muncul tanpa harus tutup tab.
+            setFeatured(parsed);
+            setIsLoading(false);
+          }
         }
 
-        const mapped = await getProjects();
-        if (mapped.length === 0) {
-          setIsLoading(false);
-          return;
-        }
+        const [mapped, dynamicFeatured] = await Promise.all([
+          getProjects().catch(() => []),
+          fetchDynamicFeatured(),
+        ]);
 
-        const top3 = getFeaturedProjects(mapped);
-        setFeatured(top3);
-        sessionStorage.setItem("featured_repos", JSON.stringify(top3));
+        const base = getFeaturedProjects(mapped);
+        const dynamicSlugs = new Set(dynamicFeatured.map((p) => p.slug));
+        const dynamicTitles = new Set(
+          dynamicFeatured.map((p) => p.title.trim().toLowerCase()),
+        );
+        const top3 = [
+          ...dynamicFeatured,
+          ...base.filter(
+            (p) =>
+              !dynamicSlugs.has(p.id) &&
+              !dynamicTitles.has(String(p.title || "").trim().toLowerCase()),
+          ),
+        ].slice(0, 3);
+
+        if (top3.length > 0) {
+          setFeatured(top3);
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify(top3));
+        }
       } catch (err) {
       } finally {
         setIsLoading(false);

@@ -12,6 +12,8 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
+  { href: "/sertifikat", label: "Sertifikat" },
+  { href: "/cv", label: "CV" },
   { href: "/bot", label: "Bot Simulator" },
   { href: "/aiko", label: "Aiko Live" },
   { href: "/contact", label: "Contact" },

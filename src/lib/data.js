@@ -63,6 +63,26 @@ export function getPortfolioProjects(githubProjects) {
   });
 }
 
+// Ubah project dinamis (dari Redis/API, lihat projectsStore.js) jadi
+// bentuk kartu yang sama dengan project manual/GitHub. Kartunya membuka
+// halaman detail internal /project/<slug>, bukan link eksternal.
+export function toDynamicProjectCard(project) {
+  return {
+    id: `dynamic-${project.slug}`,
+    slug: project.slug,
+    title: project.title,
+    description: project.description,
+    language: project.language || project.category || project.tags?.[0] || "Project",
+    category: project.category || undefined,
+    image: project.image || undefined,
+    imageAlt: `Tampilan ${project.title}`,
+    tags: project.tags || [],
+    href: `/project/${project.slug}`,
+    featured: project.featured === true,
+    dynamic: true,
+  };
+}
+
 export function getFeaturedProjects(githubProjects) {
   const portfolioProjects = getPortfolioProjects(githubProjects);
   const manualFeatured = portfolioProjects.filter(

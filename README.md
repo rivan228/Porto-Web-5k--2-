@@ -172,12 +172,49 @@ Salin `.env.example` menjadi `.env` lalu isi:
 |---|---|---|
 | `TELEGRAM_BOT_TOKEN` | Ya, untuk form contact | Token bot Telegram dari [@BotFather](https://t.me/BotFather) |
 | `TELEGRAM_CHAT_ID` | Ya, untuk form contact | Chat ID tujuan pesan dari form contact |
-| `UPSTASH_REDIS_REST_URL` | Opsional (disarankan di production) | URL REST Redis dari [Upstash Console](https://console.upstash.com) |
-| `UPSTASH_REDIS_REST_TOKEN` | Opsional (disarankan di production) | Token REST Redis dari Upstash |
+| `UPSTASH_REDIS_REST_URL` | Ya, untuk konten dinamis | URL REST Redis dari [Upstash Console](https://console.upstash.com) |
+| `UPSTASH_REDIS_REST_TOKEN` | Ya, untuk konten dinamis | Token REST Redis dari Upstash |
+| `PROJECT_API_TOKEN` | Ya, untuk konten dinamis | Token rahasia buatan sendiri untuk menambah/mengubah/menghapus project, sertifikat, dan CV lewat API (mis. dari bot WhatsApp). Isi nilai acak yang panjang, jangan pakai contoh di `.env.example` |
 
-> Tanpa kredensial Upstash, rate limiting otomatis fallback ke penghitung in-memory — cukup untuk development lokal, tapi kurang andal di lingkungan serverless (bisa reset saat cold start). Disarankan mengisi Upstash untuk deployment production.
+> Tanpa kredensial Upstash, rate limiting otomatis fallback ke penghitung in-memory — cukup untuk development lokal, tapi kurang andal di lingkungan serverless (bisa reset saat cold start). Konten dinamis (project/sertifikat/CV) **tidak** punya fallback: API-nya membalas `503` dan halaman terkait tampil kosong sampai Upstash diisi. Disarankan mengisi Upstash untuk deployment production.
 
 **Penting:** jangan pernah commit file `.env` yang berisi nilai asli. File ini sudah masuk `.gitignore`.
+
+---
+
+## Konten Dinamis (Project, Sertifikat, CV)
+
+Project, sertifikat, dan CV bisa ditambah/diubah tanpa deploy ulang, lewat API yang datanya tersimpan di Upstash Redis. `GET` publik; `POST`/`DELETE` wajib header token `x-project-token: <PROJECT_API_TOKEN>` (atau `Authorization: Bearer <PROJECT_API_TOKEN>`).
+
+| Endpoint | Method | Keterangan |
+|---|---|---|
+| `/api/projects` | `GET` | Daftar project dinamis |
+| `/api/projects` | `POST` (token) | Buat project `{ title, description, slug?, link?, image?, tags?, featured?, language?, category? }`. Slug dibuat dari judul bila kosong; slug bentrok dibalas `409` kecuali kirim `update: true` untuk menimpa. Tampil di `/projects`, halaman detail `/project/<slug>`, dan featured beranda bila `featured: true` |
+| `/api/projects?slug=<slug>` | `DELETE` (token) | Hapus project |
+| `/api/certificates` | `GET` | Daftar sertifikat |
+| `/api/certificates` | `POST` (token) | Buat sertifikat `{ title, issuer, date?, slug?, description?, link?, image? }` (`date` format `YYYY-MM-DD`). Slug bentrok `409` kecuali `update: true`. Tampil di `/sertifikat` |
+| `/api/certificates?slug=<slug>` | `DELETE` (token) | Hapus sertifikat |
+| `/api/cv` | `GET` | CV tersimpan (`cv: null` bila belum diisi) |
+| `/api/cv` | `POST` (token) | Simpan/timpa CV `{ title?, summary?, link }` (`link` = URL file CV http/https; field yang tidak dikirim dipertahankan dari CV lama). Tampil di `/cv` |
+
+Field berbahasa Indonesia juga diterima sebagai alias (mis. `nama`/`judul`, `penerbit`, `tanggal`, `ringkasan`, `gambar`). Semua URL divalidasi http/https dan panjang teks dibatasi; error dibalas JSON `{ success: false, code, error }`.
+
+Contoh menambah project dari bot/script:
+
+```bash
+curl -X POST https://rpan.biz.id/api/projects \
+  -H "Content-Type: application/json" \
+  -H "x-project-token: $PROJECT_API_TOKEN" \
+  -d '{"title":"Kalkulator Luas","description":"Kalkulator bangun datar interaktif.","tags":["JavaScript","Tools"],"featured":true}'
+```
+
+### Deploy konten dinamis
+
+1. Buat database Redis di [Upstash Console](https://console.upstash.com), salin REST URL + token-nya.
+2. Di Vercel (Project → Settings → Environment Variables) isi `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, dan `PROJECT_API_TOKEN` (token acak panjang buatan sendiri) untuk environment Production.
+3. Redeploy supaya environment variable terbaca.
+4. Di bot/script pengirim, simpan token yang sama sebagai secret (jangan di kode/chat) dan kirim sebagai header `x-project-token` setiap `POST`/`DELETE`.
+5. Cek `GET https://rpan.biz.id/api/projects` — bila membalas `503`, env Redis/token di server belum terisi atau belum redeploy.
 
 ---
 
