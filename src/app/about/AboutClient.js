@@ -181,9 +181,9 @@ export default function AboutClient() {
           {activeTab === "simulator" && (
             <div style={{ width: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "16px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                <h3 className={styles.ctaTitle}>Uji Coba Langsung di AI Bot Simulator (Unlimited AI)</h3>
+                <h3 className={styles.ctaTitle}>{site.simulatorTitle}</h3>
                 <p className={styles.bioText}>
-                  Uji coba interaksi nyata dengan bot kecerdasan buatan interaktif yang terkoneksi langsung ke Unlimited Chat AI. Ketik pesan bebas, tanya coding, atau ketik <code>.menu</code> / <code>.status</code>:
+                  {site.simulatorIntro}
                 </p>
               </div>
               <BotSimulator />
@@ -197,7 +197,7 @@ export default function AboutClient() {
                   <div className={styles.cardHeader}>
                     <h3 className={styles.cardTitle}>
                       <i className="fa-solid fa-microchip" />
-                      <span>Alur Mobile Development Rig</span>
+                      <span>{site.rigTitle}</span>
                     </h3>
                     <span className={styles.cardBadge}>Full Smartphone Setup</span>
                   </div>
@@ -266,7 +266,7 @@ export default function AboutClient() {
                   <div className={styles.cardHeader}>
                     <h3 className={styles.cardTitle}>
                       <i className="fa-brands fa-whatsapp" />
-                      <span>Ekosistem WhatsApp Bot</span>
+                      <span>{site.ecosystemTitle}</span>
                     </h3>
                   </div>
                   <p className={styles.bioText}>
@@ -303,7 +303,7 @@ export default function AboutClient() {
                 <div>
                   <h3 className={styles.cardTitle}>
                     <i className="fa-solid fa-layer-group" />
-                    <span>Matriks Teknologi & Keahlian</span>
+                    <span>{site.techTitle}</span>
                   </h3>
                   <p className={styles.bioText} style={{ marginTop: "4px" }}>
                     {site.techIntro}
@@ -358,9 +358,9 @@ export default function AboutClient() {
               <div className={styles.cardHeader}>
                 <h3 className={styles.cardTitle}>
                   <i className="fa-solid fa-graduation-cap" />
-                  <span>Jejak Langkah & Perjalanan</span>
+                  <span>{site.journeyTitle}</span>
                 </h3>
-                <span className={styles.cardBadge}>Evolusi Skill</span>
+                <span className={styles.cardBadge}>{site.journeyBadge}</span>
               </div>
 
               <div className={styles.timelineList}>

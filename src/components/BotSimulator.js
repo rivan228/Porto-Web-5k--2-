@@ -3,28 +3,28 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./BotSimulator.module.css";
-import config from "@/lib/config";
+import { useSiteSettings } from "./SiteSettingsProvider";
 
-const initialMessages = [
-  {
-    id: 1,
-    sender: "bot",
-    time: "10:00",
-    text: "Halo! Selamat datang di DevPortfolio AI Bot Simulator (Unlimited Chat AI Engine). Ketik .menu untuk daftar perintah, ketik .status untuk cek status server, atau langsung tanyakan apa saja ke AI!",
-  },
-];
 
 const quickCommands = [
   { label: ".menu", cmd: ".menu" },
   { label: "⚡ .speed", cmd: ".speed" },
   { label: ".status", cmd: ".status" },
   { label: ".owner", cmd: ".owner" },
-  { label: "Tanya AI: Info Portfolio", cmd: "Jelaskan tentang template DevPortfolio dan keahlian developernya!" },
+  { label: "Tanya AI: Info Portfolio", cmd: "Jelaskan tentang portofolio ini dan keahlian developernya!" },
   { label: "Tanya AI: Fitur Website Ini", cmd: "Jelaskan apa saja fitur-fitur dan teknologi yang ada di website portfolio modern ini!" },
 ];
 
 export default function BotSimulator() {
-  const [messages, setMessages] = useState(initialMessages);
+  const site = useSiteSettings();
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      sender: "bot",
+      time: "10:00",
+      text: `Halo! Selamat datang di bot simulator ${site.name}. Ketik .menu untuk daftar perintah, ketik .status untuk cek status, atau langsung tanyakan apa saja.`,
+    },
+  ]);
   const [inputVal, setInputVal] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const chatAreaRef = useRef(null);
@@ -177,9 +177,9 @@ export default function BotSimulator() {
             sender: "bot",
             time: getCurrentTime(),
             text:
-              `⚡ *DEVPORTFOLIO AI BOT SIMULATOR*\n\n` +
-              `👑 *Persona:* DevPortfolio Showcase\n` +
-              `📍 *Hub / Lokasi:* Tulungagung, Jawa Timur\n` +
+              `⚡ *BOT SIMULATOR ${site.name.toUpperCase()}*\n\n` +
+              `👤 *Nama:* ${site.fullName || site.name}\n` +
+              `📍 *Lokasi:* ${site.location}\n` +
               `🚀 *Engine:* Unlimited Chat AI Architecture\n\n` +
               `📂 *DAFTAR PERINTAH:*\n` +
               `▸ *.status* - Cek performa server AI & latency\n` +
@@ -243,13 +243,17 @@ export default function BotSimulator() {
             sender: "bot",
             time: getCurrentTime(),
             text:
-              `👤 *DEVELOPER & SHOWCASE INFO*\n\n` +
-              `▸ Project: DevPortfolio (Modern Example Portfolio)\n` +
-              `▸ Peran: Fullstack & WhatsApp Bot Developer\n` +
-              `▸ Domisili: Tulungagung, Jawa Timur\n` +
-              `▸ WhatsApp: +62 821-3748-7477\n` +
-              `▸ Telegram: @Nimzz4\n` +
-              `▸ GitHub: github.com/NimzzAI\n\n` +
+              `👤 *INFO DEVELOPER*\n\n` +
+              `▸ Nama: ${site.fullName || site.name}\n` +
+              `▸ Peran: ${site.role}\n` +
+              `▸ Domisili: ${site.location}\n` +
+              `▸ WhatsApp: ${site.whatsapp}
+` +
+              `▸ Telegram: ${site.telegram}
+` +
+              `▸ GitHub: ${site.github}
+
+` +
               `💡 _Silakan jelajahi fitur website, tanya AI, atau hubungi kontak di atas untuk kolaborasi._`,
           },
         ]);
@@ -275,7 +279,7 @@ export default function BotSimulator() {
         </div>
         <div className={styles.headerInfo}>
           <div className={styles.botNameRow}>
-            <span className={styles.botName}>DevPortfolio AI Bot</span>
+            <span className={styles.botName}>{site.name} Bot</span>
             <span className={styles.verifiedBadge}>
               <i className="fa-solid fa-circle-check" />
             </span>
@@ -292,7 +296,7 @@ export default function BotSimulator() {
           </span>
         </div>
         <a
-          href={config.contact.whatsapp.href}
+          href={site.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.realOrderBtn}

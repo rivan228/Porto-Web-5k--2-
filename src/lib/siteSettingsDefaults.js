@@ -13,12 +13,12 @@ export const defaultSiteSettings = {
   name: config.name,
   fullName: config.fullName,
   handle: config.handle || config.name.toLowerCase(),
-  title: `${config.name} — Modern Developer Portfolio`,
+  title: `${config.name} — Portofolio`,
   description:
-    "Portofolio Modern Developer & WhatsApp Bot Engineer — Pelajar TKJ & Fullstack Bot Engineer.",
+    "Portofolio M. Bagus Rivan Saputra, pelajar SMK jurusan TKJ dari Tulungagung yang mengembangkan bot WhatsApp, website, dan automasi.",
   bio: config.tagline,
   aboutBio:
-    "Halo! Selamat datang di DevPortfolio, template portofolio developer modern untuk showcase keahlian Teknik Komputer & Jaringan (TKJ) dan Fullstack Development yang berlokasi di Tulungagung, Jawa Timur. Berfokus pada rekayasa bot WhatsApp modern menggunakan arsitektur Baileys Multi-Device, automasi alur kerja, serta penyediaan solusi website dan bot siap pakai.",
+    "Halo, saya Rivan. Saya pelajar SMK jurusan Teknik Komputer dan Jaringan (TKJ) dari Tulungagung, Jawa Timur. Saya mengembangkan bot WhatsApp multi-device, website, dan tools automasi. Sebagian besar proses coding, pengujian, dan deployment saya kerjakan langsung dari HP.",
   role: config.status,
   age: config.age,
   major: config.major,
@@ -157,6 +157,15 @@ export const defaultSiteSettings = {
       desc: "Mengelola jual-beli akun game, mulai dari membuat listing yang jelas hingga melayani pertanyaan pelanggan dan memastikan proses transaksi berjalan dengan baik.",
     },
   ],
+
+  simulatorTitle: "Coba Bot Simulator",
+  simulatorIntro:
+    "Coba ngobrol dengan bot di sini. Ketik pesan bebas, tanya coding, atau ketik .menu / .status:",
+  rigTitle: "Alur Mobile Development Rig",
+  ecosystemTitle: "Ekosistem WhatsApp Bot",
+  techTitle: "Matriks Teknologi & Keahlian",
+  journeyTitle: "Jejak Langkah & Perjalanan",
+  journeyBadge: "Evolusi Skill",
 
   // CTA About (layanan/kolaborasi)
   ctaTitle: "Tertarik Berkolaborasi atau Diskusi Proyek?",

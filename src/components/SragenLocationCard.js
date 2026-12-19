@@ -91,7 +91,7 @@ export default function SragenLocationCard() {
             type="button"
             onClick={() => setMapMode("interactive")}
             className={`${styles.switchBtn} ${mapMode === "interactive" ? styles.activeSwitch : ""}`}
-            title="Tampilkan peta OpenStreetMap Tulungagung"
+            title={`Tampilkan peta OpenStreetMap ${site.city}`}
           >
             <i className="fa-solid fa-map-location-dot" />
             <span>Peta Interaktif</span>
@@ -117,7 +117,7 @@ export default function SragenLocationCard() {
               <span>{site.location}</span>
             </div>
             <a
-              href="https://maps.google.com/?q=Tulungagung,+Jawa+Timur"
+              href={`https://maps.google.com/?q=${encodeURIComponent(site.location)}`}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.mapDirectLink}
@@ -139,7 +139,7 @@ export default function SragenLocationCard() {
             <div className={styles.pinIcon}>
               <i className="fa-solid fa-location-dot" />
             </div>
-            <span className={styles.pinTag}>Tulungagung, JATIM</span>
+            <span className={styles.pinTag}>{site.city}</span>
           </div>
           <span className={styles.coordinateTag}>-8.0658° S, 111.9034° E</span>
         </div>
@@ -186,7 +186,7 @@ export default function SragenLocationCard() {
         </button>
 
         <a
-          href="https://maps.google.com/?q=Tulungagung,+Jawa+Timur"
+          href={`https://maps.google.com/?q=${encodeURIComponent(site.location)}`}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.btnPrimary}

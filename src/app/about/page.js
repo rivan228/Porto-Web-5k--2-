@@ -1,10 +1,13 @@
 import AboutClient from "./AboutClient";
+import { getSiteSettingsSafe } from "@/lib/siteSettings";
 
-export const metadata = {
-  title: "About — DevPortfolio",
-  description:
-    "Profil DevPortfolio, pelajar SMK jurusan Teknik Komputer dan Jaringan (TKJ) dari Tulungagung, Jawa Timur. Fokus pada pengembangan bot WhatsApp, web development, dan full-stack development.",
-};
+export async function generateMetadata() {
+  const site = await getSiteSettingsSafe();
+  return {
+    title: `About — ${site.name}`,
+    description: site.aboutBio || site.description,
+  };
+}
 
 export default function AboutPage() {
   return <AboutClient />;
