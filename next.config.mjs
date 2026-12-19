@@ -42,6 +42,11 @@ const CSP_DIRECTIVES = {
     "https://vitals.vercel-insights.com",
   ],
   "media-src": ["'self'", "https:"],
+  "frame-src": [
+    "'self'",
+    "https://www.google.com", // Google Maps embed on the contact page
+    "https://maps.google.com",
+  ],
   "frame-ancestors": ["*"],
   "base-uri": ["'self'"],
   "form-action": ["'self'"],
