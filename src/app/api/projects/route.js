@@ -9,6 +9,7 @@ import {
 import {
   createProject,
   deleteProject,
+  listAllProjects,
   listProjects,
 } from "@/lib/projectsStore";
 
@@ -26,17 +27,25 @@ export const dynamic = "force-dynamic";
 
 /** Bentuk publik satu project: data tersimpan + alamat halaman detailnya. */
 function toPublicProject(project) {
+  const href = project.href || `/project/${project.slug}`;
   return {
     ...project,
     id: project.slug,
-    href: `/project/${project.slug}`,
-    url: `${config.siteUrl}/project/${project.slug}`,
+    href,
+    url: href.startsWith("/") ? `${config.siteUrl}${href}` : href,
   };
 }
 
-export async function GET() {
+// GET mengembalikan daftar gabungan yang sama dengan halaman /projects
+// (bot + manual + GitHub/statis, masing-masing ada penanda `source`).
+// ?dynamic=1 membatasi ke project bot saja (dipakai featured beranda).
+export async function GET(req) {
   try {
-    const projects = await listProjects();
+    const dynamicOnly =
+      new URL(req.url).searchParams.get("dynamic") === "1";
+    const projects = dynamicOnly
+      ? (await listProjects()).map((p) => ({ ...p, source: "bot" }))
+      : await listAllProjects();
     return jsonResponse({
       success: true,
       count: projects.length,
@@ -103,6 +112,11 @@ export async function DELETE(req) {
     return jsonResponse({
       success: true,
       deleted: removed.slug,
+      hidden: removed.hidden === true,
+      source: removed.source || "bot",
+      message: removed.hidden
+        ? "Project bawaan disembunyikan dari web & daftar bot (kode/repo aslinya tidak dihapus)."
+        : "Project dihapus.",
       project: toPublicProject(removed),
     });
   } catch (err) {

@@ -2,7 +2,11 @@ import { Suspense } from "react";
 import ProjectList from "@/components/ProjectList";
 import { getPortfolioProjects, toDynamicProjectCard } from "@/lib/data";
 import { getProjects } from "@/lib/github";
-import { listProjects } from "@/lib/projectsStore";
+import {
+  listHiddenProjectSlugs,
+  listProjects,
+  slugify,
+} from "@/lib/projectsStore";
 import config from "@/lib/config";
 import Script from "next/script";
 import Loading from "./loading";
@@ -30,11 +34,17 @@ async function getDynamicProjectCards() {
 }
 
 async function ProjectData() {
-  const [githubProjects, dynamicCards] = await Promise.all([
+  const [githubProjects, dynamicCards, hiddenSlugs] = await Promise.all([
     getProjects(),
     getDynamicProjectCards(),
+    listHiddenProjectSlugs().catch(() => []),
   ]);
-  const staticProjects = getPortfolioProjects(githubProjects);
+  const hidden = new Set(hiddenSlugs);
+  // Project bawaan yang dihapus lewat bot (delkonten) disembunyikan.
+  const staticProjects = getPortfolioProjects(githubProjects).filter(
+    (p) =>
+      !hidden.has(slugify(p.id || "")) && !hidden.has(slugify(p.title || "")),
+  );
 
   // Project dinamis di depan; buang project statis/GitHub yang slug/id
   // atau judulnya sama supaya tidak tampil dobel.

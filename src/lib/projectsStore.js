@@ -1,4 +1,6 @@
 import { Redis } from "@upstash/redis";
+import { getPortfolioProjects, manualProjects } from "./data";
+import { getProjects as getGithubProjects } from "./github";
 
 /**
  * Penyimpanan project dinamis (ditambah lewat bot/API) di Upstash Redis.
@@ -17,6 +19,10 @@ import { Redis } from "@upstash/redis";
  */
 
 export const PROJECTS_REDIS_KEY = "portfolio:projects";
+// Slug project bawaan (manual/GitHub/statis) yang disembunyikan lewat
+// delkonten. Project bawaan tidak ada di Redis, jadi "hapus" = masuk
+// daftar ini; daftar gabungan & halaman web melewatinya.
+export const HIDDEN_PROJECTS_REDIS_KEY = "portfolio:projects:hidden";
 
 // Slug yang tidak boleh dipakai project karena bentrok dengan route
 // bawaan situs (folder di src/app + file di public/) atau kata sistem.
@@ -591,13 +597,95 @@ export async function updateProject(slug, input) {
   return project;
 }
 
-/** Hapus project; mengembalikan project yang terhapus atau null. */
+/** Slug project bawaan yang disembunyikan (array string). */
+export async function listHiddenProjectSlugs() {
+  const value = await readRedisJson(HIDDEN_PROJECTS_REDIS_KEY);
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.map((slug) => slugify(slug)).filter(Boolean))];
+}
+
+/**
+ * Project bawaan yang tampil di web: manual + repo GitHub (atau daftar
+ * statis cadangan bila GitHub kosong), persis sumber halaman /projects.
+ * Dinormalisasi ke bentuk project API + penanda `source`.
+ */
+export async function listStaticProjects() {
+  const githubProjects = await getGithubProjects().catch(() => []);
+  const fromGithub = githubProjects.length > 0;
+  return getPortfolioProjects(githubProjects).map((project) => {
+    const isManual = manualProjects.includes(project);
+    const slug = slugify(
+      isManual || !fromGithub ? project.id || project.title : project.title,
+    );
+    return {
+      slug,
+      title: project.title,
+      description: project.description || "",
+      link: project.github || "",
+      href: project.href || project.github || "",
+      image: project.image || "",
+      tags: Array.isArray(project.tags) ? project.tags : [],
+      featured: project.featured === true,
+      language: project.language || "",
+      category: project.category || "",
+      createdAt: project.createdAt || null,
+      updatedAt: project.updatedAt || project.pushedAt || null,
+      source: isManual ? "manual" : fromGithub ? "github" : "statis",
+    };
+  }).filter((project) => project.slug && project.title);
+}
+
+/**
+ * Daftar gabungan yang sama dengan yang tampil di web: project bot
+ * (Redis) di depan, lalu project bawaan yang belum tertimpa slug/judul
+ * yang sama. Yang disembunyikan lewat delkonten dilewati.
+ */
+export async function listAllProjects() {
+  const [dynamic, hidden, staticProjects] = await Promise.all([
+    readProjects(),
+    listHiddenProjectSlugs(),
+    listStaticProjects(),
+  ]);
+  const hiddenSet = new Set(hidden);
+  const dynamicProjects = sortNewestFirst(dynamic).map((project) => ({
+    ...project,
+    source: "bot",
+  }));
+  const dynamicSlugs = new Set(dynamicProjects.map((p) => p.slug));
+  const dynamicTitles = new Set(
+    dynamicProjects.map((p) => p.title.trim().toLowerCase()),
+  );
+  const rest = staticProjects.filter(
+    (project) =>
+      !hiddenSet.has(project.slug) &&
+      !dynamicSlugs.has(project.slug) &&
+      !dynamicTitles.has(project.title.trim().toLowerCase()),
+  );
+  return [...dynamicProjects, ...rest];
+}
+
+/**
+ * Hapus project. Project bot dihapus dari Redis. Project bawaan
+ * (manual/GitHub/statis) disembunyikan lewat daftar hidden di Redis,
+ * jadi hilang dari web & daftar bot tanpa mengubah kode/repo.
+ * Mengembalikan project terhapus (+ hidden:true untuk bawaan) atau null.
+ */
 export async function deleteProject(slug) {
   const cleanSlug = slugify(slug);
   const projects = await readProjects();
   const index = projects.findIndex((project) => project.slug === cleanSlug);
-  if (index < 0) return null;
-  const [removed] = projects.splice(index, 1);
-  await writeProjects(projects);
-  return removed;
+  if (index >= 0) {
+    const [removed] = projects.splice(index, 1);
+    await writeProjects(projects);
+    return { ...removed, source: "bot" };
+  }
+
+  const [hidden, staticProjects] = await Promise.all([
+    listHiddenProjectSlugs(),
+    listStaticProjects(),
+  ]);
+  const target = staticProjects.find((project) => project.slug === cleanSlug);
+  if (!target || hidden.includes(cleanSlug)) return null;
+  await writeRedisJson(HIDDEN_PROJECTS_REDIS_KEY, [...hidden, cleanSlug]);
+  return { ...target, hidden: true };
 }

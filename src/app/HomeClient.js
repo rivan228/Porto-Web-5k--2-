@@ -101,7 +101,7 @@ export default function Home() {
 
     async function fetchDynamicFeatured() {
       try {
-        const res = await fetch("/api/projects", { cache: "no-store" });
+        const res = await fetch("/api/projects?dynamic=1", { cache: "no-store" });
         if (!res.ok) return [];
         const data = await res.json().catch(() => null);
         if (!data?.success || !Array.isArray(data.projects)) return [];
