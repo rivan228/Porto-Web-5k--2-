@@ -107,32 +107,110 @@ export class ProjectsStoreError extends Error {
 function notConfiguredError() {
   return new ProjectsStoreError(
     "not_configured",
-    "Redis belum dikonfigurasi: set UPSTASH_REDIS_REST_URL dan UPSTASH_REDIS_REST_TOKEN di environment server.",
+    "Redis belum dikonfigurasi: tidak ditemukan pasangan env REST Redis " +
+      "(UPSTASH_REDIS_REST_URL/TOKEN atau KV_REST_API_URL/TOKEN) di server. " +
+      "Cek daftar nama env di Vercel, kirim screenshot nama env-nya saja, jangan nilainya.",
     503,
   );
 }
 
-let redisClient = null;
+// Nama env REST Redis berbeda-beda tergantung cara pasangnya:
+// - Upstash langsung / integrasi baru: UPSTASH_REDIS_REST_URL/TOKEN
+// - Integrasi Vercel KV / Upstash lama: KV_REST_API_URL/TOKEN
+// - Integrasi dengan prefix custom: <PREFIX>_KV_REST_API_URL/TOKEN atau
+//   <PREFIX>_UPSTASH_REDIS_REST_URL/TOKEN
+// REDIS_URL/KV_URL hanya dipakai bila isinya URL http(s) REST, bukan
+// redis:// (client @upstash/redis bicara lewat REST, bukan protokol Redis).
+const REDIS_ENV_PAIRS = [
+  ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+  ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
+  ["REDIS_REST_API_URL", "REDIS_REST_API_TOKEN"],
+  ["UPSTASH_REDIS_URL", "UPSTASH_REDIS_TOKEN"],
+  ["UPSTASH_URL", "UPSTASH_TOKEN"],
+  ["REDIS_URL", "REDIS_TOKEN"],
+  ["KV_URL", "KV_REST_API_TOKEN"],
+];
 
-export function isProjectsStoreConfigured() {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return false;
+const REDIS_ENV_SUFFIX_PAIRS = [
+  ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+  ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
+  ["REDIS_REST_API_URL", "REDIS_REST_API_TOKEN"],
+];
+
+function cleanEnvValue(value) {
+  if (typeof value !== "string") return "";
+  let cleaned = value.trim();
+  // Jaga-jaga nilai env terisi dengan tanda kutip ikut terbawa.
+  if (
+    cleaned.length >= 2 &&
+    ((cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+      (cleaned.startsWith("'") && cleaned.endsWith("'")))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  return cleaned;
+}
+
+function redisPairFrom(env, urlKey, tokenKey) {
+  const url = cleanEnvValue(env[urlKey]);
+  const token = cleanEnvValue(env[tokenKey]);
+  if (!url || !token) return null;
   try {
     const parsed = new URL(url);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return null;
+    }
   } catch {
-    return false;
+    return null;
   }
+  return { url, token, urlKey, tokenKey };
+}
+
+/**
+ * Cari pasangan env REST Redis dari semua alias umum, termasuk prefix
+ * custom integrasi Vercel. Mengembalikan { url, token, urlKey, tokenKey }
+ * atau null. Nilai token tidak pernah ditulis ke log/pesan error.
+ */
+export function resolveRedisEnv(env = process.env) {
+  for (const [urlKey, tokenKey] of REDIS_ENV_PAIRS) {
+    const pair = redisPairFrom(env, urlKey, tokenKey);
+    if (pair) return pair;
+  }
+
+  // Prefix custom, mis. STORAGE_KV_REST_API_URL + STORAGE_KV_REST_API_TOKEN.
+  const prefixedKeys = Object.keys(env)
+    .filter((key) =>
+      REDIS_ENV_SUFFIX_PAIRS.some(
+        ([urlSuffix]) => key.length > urlSuffix.length && key.endsWith(`_${urlSuffix}`),
+      ),
+    )
+    .sort();
+  for (const urlKey of prefixedKeys) {
+    for (const [urlSuffix, tokenSuffix] of REDIS_ENV_SUFFIX_PAIRS) {
+      if (!urlKey.endsWith(`_${urlSuffix}`)) continue;
+      const prefix = urlKey.slice(0, urlKey.length - urlSuffix.length);
+      const pair = redisPairFrom(env, urlKey, `${prefix}${tokenSuffix}`);
+      if (pair) return pair;
+    }
+  }
+
+  return null;
+}
+
+let redisClient = null;
+let redisClientKey = "";
+
+export function isProjectsStoreConfigured() {
+  return resolveRedisEnv() !== null;
 }
 
 export function getRedisClient() {
-  if (!isProjectsStoreConfigured()) throw notConfiguredError();
-  if (!redisClient) {
-    redisClient = new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL,
-      token: process.env.UPSTASH_REDIS_REST_TOKEN,
-    });
+  const config = resolveRedisEnv();
+  if (!config) throw notConfiguredError();
+  const clientKey = `${config.urlKey}:${config.url}`;
+  if (!redisClient || redisClientKey !== clientKey) {
+    redisClient = new Redis({ url: config.url, token: config.token });
+    redisClientKey = clientKey;
   }
   return redisClient;
 }

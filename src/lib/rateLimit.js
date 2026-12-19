@@ -1,11 +1,18 @@
 import { Redis } from "@upstash/redis";
+import { resolveRedisEnv } from "@/lib/projectsStore";
 
 let redis = null;
-if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
-  redis = new Redis({
-    url: process.env.UPSTASH_REDIS_REST_URL,
-    token: process.env.UPSTASH_REDIS_REST_TOKEN,
-  });
+let redisChecked = false;
+
+function getRateLimitRedis() {
+  if (!redisChecked) {
+    redisChecked = true;
+    const config = resolveRedisEnv();
+    if (config) {
+      redis = new Redis({ url: config.url, token: config.token });
+    }
+  }
+  return redis;
 }
 
 // In-memory fallback used only when Redis isn't configured (e.g. local dev).
@@ -42,6 +49,7 @@ function memoryRateLimit(key, limit, windowMs) {
  * instances); otherwise degrades to a best-effort in-memory counter.
  */
 export async function rateLimit(key, limit, windowMs) {
+  const redis = getRateLimitRedis();
   if (redis) {
     try {
       const windowKey = `ratelimit:${key}:${Math.floor(Date.now() / windowMs)}`;
