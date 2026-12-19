@@ -44,3 +44,10 @@ next-env.d.ts
 
 /Porto Web 5k/
 /Porto Web 5k.zip
+
+# Cloudflare / OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

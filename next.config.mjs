@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 
+// Cloudflare bindings saat `next dev` saja; build Vercel/production tidak terpengaruh.
+if (process.env.NODE_ENV === "development") {
+  const { initOpenNextCloudflareForDev } = await import("@opennextjs/cloudflare");
+  initOpenNextCloudflareForDev();
+}
+
 // Content-Security-Policy is intentionally listed with named groups so it's
 // easy to extend when a new external service is added. If you add a new
 // API/script/image source anywhere in the app, add its domain here too —
