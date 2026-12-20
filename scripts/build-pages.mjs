@@ -17,10 +17,29 @@ const run = (cmd, args) =>
 // 1) Build OpenNext -> .open-next/worker.js + .open-next/assets
 run(bin("opennextjs-cloudflare"), ["build"]);
 
-// 2) Bundle worker jadi satu file (+ .wasm) via Wrangler dry-run
+// 2) Bundle worker jadi satu file (+ .wasm) via Wrangler dry-run.
+// wrangler.jsonc di root adalah konfigurasi Pages, jadi dry-run bundle
+// memakai konfigurasi Worker sementara yang dibuat di sini.
 const bundleDir = path.join(root, ".pages-bundle");
 fs.rmSync(bundleDir, { recursive: true, force: true });
-run(bin("wrangler"), ["deploy", "--dry-run", "--outdir", bundleDir]);
+fs.mkdirSync(bundleDir, { recursive: true });
+const workerConfig = path.join(bundleDir, "wrangler.worker.jsonc");
+fs.writeFileSync(
+  workerConfig,
+  JSON.stringify(
+    {
+      name: "porto-rpan-git",
+      main: "../.open-next/worker.js",
+      compatibility_date: "2025-09-01",
+      compatibility_flags: ["nodejs_compat", "global_fetch_strictly_public"],
+      assets: { directory: "../.open-next/assets", binding: "ASSETS" },
+      services: [{ binding: "WORKER_SELF_REFERENCE", service: "porto-rpan-git" }],
+    },
+    null,
+    2,
+  ) + "\n",
+);
+run(bin("wrangler"), ["deploy", "--dry-run", "--config", workerConfig, "--outdir", bundleDir]);
 
 // 3) Susun pages-dist: aset dulu, lalu worker + wasm menimpa bila bentrok
 const outDir = path.join(root, "pages-dist");

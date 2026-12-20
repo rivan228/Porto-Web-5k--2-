@@ -1,1 +1,7 @@
-{"$schema":"node_modules/wrangler/config-schema.json","assets":{"binding":"ASSETS","directory":".open-next/assets"},"compatibility_date":"2025-09-01","compatibility_flags":["nodejs_compat","global_fetch_strictly_public"],"main":".open-next/worker.js","name":"porto-web-5k--2","observability":{"enabled":true},"services":[{"binding":"WORKER_SELF_REFERENCE","service":"porto-web-5k--2"}]}
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "porto-rpan-git",
+  "pages_build_output_dir": "pages-dist",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"]
+}
