@@ -3,6 +3,11 @@ import ClientProviders from "@/components/ClientProviders";
 const Analytics = () => null;
 import config from "@/lib/config";
 import { getSiteSettingsSafe } from "@/lib/siteSettings";
+import {
+  faviconMetadata,
+  resolveAppleIcon,
+  resolveSiteFavicon,
+} from "@/lib/favicon";
 
 export async function generateViewport() {
   const site = await getSiteSettingsSafe();
@@ -23,16 +28,9 @@ export async function generateMetadata() {
     keywords: ["developer", "portofolio", site.name, "whatsapp bot", "baileys", "javascript", "typescript", "nextjs"],
     authors: [{ name: site.name }],
     creator: site.name,
-    icons: {
-      icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/icon.png", type: "image/png", sizes: "32x32" },
-        { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-        { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-      ],
-      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-      shortcut: "/favicon.ico",
-    },
+    // Favicon dinamis dari setting logo (fallback avatar, lalu statis),
+    // sama persis dengan tag <link> manual di RootLayout di bawah.
+    icons: faviconMetadata(site),
     openGraph: {
       title: site.title,
       description: site.description,
@@ -65,6 +63,8 @@ async function ProjectPrefetcher() {
 
 export default async function RootLayout({ children }) {
   const site = await getSiteSettingsSafe();
+  const favicon = resolveSiteFavicon(site);
+  const appleIcon = resolveAppleIcon(favicon);
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -111,9 +111,16 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+        <link rel="icon" href={favicon.url} type={favicon.type} sizes="any" />
+        {!favicon.dynamic && (
+          <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
+        )}
+        <link
+          rel="apple-touch-icon"
+          href={appleIcon.url}
+          type={appleIcon.type}
+          sizes={appleIcon.sizes}
+        />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
