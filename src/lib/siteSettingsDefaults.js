@@ -229,5 +229,10 @@ export function mergeSiteSettings(overrides) {
     if (Array.isArray(value) && value.length === 0) continue;
     merged[key] = value;
   }
+  // Judul tab mengikuti nama hasil override bila judul tidak diatur sendiri,
+  // supaya tidak tertinggal nama template bawaan config.
+  if (overrides.name && !overrides.title) {
+    merged.title = `${merged.name} — Portofolio`;
+  }
   return merged;
 }

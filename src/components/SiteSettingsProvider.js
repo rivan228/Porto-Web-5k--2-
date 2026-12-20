@@ -7,9 +7,9 @@ import {
 } from "@/lib/siteSettingsDefaults";
 
 /**
- * Setting website dari /api/settings (diubah lewat bot).
- * Render pertama memakai nilai bawaan config statis, lalu diganti
- * override Redis begitu fetch selesai. Warna aksen diterapkan ke
+ * Setting website dari server layout (override Redis + fallback personal),
+ * dikirim sebagai initialSettings agar render pertama sudah benar dan
+ * tidak ada flicker nama/judul sesudah fetch client. Warna aksen diterapkan ke
  * CSS variable tema (--accent dan turunannya).
  */
 
@@ -47,24 +47,8 @@ function applyAccent(accent) {
   root.style.setProperty("--accent-ink", luminance > 0.65 ? "#111827" : "#ffffff");
 }
 
-export default function SiteSettingsProvider({ children }) {
-  const [settings, setSettings] = useState(defaultSiteSettings);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/settings", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (cancelled || !data?.success) return;
-        setSettings(mergeSiteSettings(data.overrides || data.settings));
-      })
-      .catch(() => {
-        // API/Redis belum siap: tetap pakai bawaan config statis.
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+export default function SiteSettingsProvider({ children, initialSettings }) {
+  const [settings] = useState(() => mergeSiteSettings(initialSettings));
 
   useEffect(() => {
     applyAccent(settings.accent);

@@ -1,8 +1,8 @@
 const config = {
   // Brand & Display Persona (Generic Developer Portfolio / Example Showcase)
-  name: "DevPortfolio",
-  fullName: "Developer Portfolio",
-  handle: "developer",
+  name: "M. Bagus Rivan Saputra",
+  fullName: "M. Bagus Rivan Saputra",
+  handle: "rivan228",
   avatar: "/avatar.png",
   logoUrl: "https://u.pone.rs/qkebytoj.jpg",
   aiAvatarUrl: "/ai.png",
@@ -22,12 +22,11 @@ const config = {
   timezone: "Asia/Jakarta (WIB · UTC+7)",
   focus: "WhatsApp Bot Development, Web Dev & Modern Fullstack",
   interests: "Mobile Rig Coding, WhatsApp Bot Automation, Modern Web Design",
-  tagline: "Template & Example Portofolio Developer modern berbasis Next.js 15, WhatsApp Bot, dan Interactive AI.",
+  tagline: "Fullstack & Bot Developer dari Tulungagung. Fokus di bot WhatsApp, web, dan automasi.",
 
   bio: [
-    "Selamat datang di Example Developer Portfolio! Template portofolio modern yang dirancang untuk showcase proyek coding, bot WhatsApp, dan integrasi AI interaktif.",
-    "Dikembangkan dengan fokus efisiensi tinggi, clean architecture, responsive glassmorphism, dan dukungan alur kerja mobile (Termux & Acode) hingga deployment cloud.",
-    "Portofolio ini siap pakai, mudah dikustomisasi, dan dilengkapi fitur live streaming AI simulator serta karakter interaktif.",
+    "Halo, saya Rivan, pelajar SMK jurusan TKJ dari Tulungagung, Jawa Timur.",
+    "Saya mengembangkan bot WhatsApp multi-device, website, dan tools automasi, sebagian besar langsung dari HP.",
   ],
 
   editingApp: {

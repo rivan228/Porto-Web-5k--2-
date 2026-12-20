@@ -1,15 +1,20 @@
 import BotClient from "./BotClient";
+import { getSiteSettingsSafe } from "@/lib/siteSettings";
 
-export const metadata = {
-  title: "AI Bot Simulator (Unlimited AI) — DevPortfolio",
-  description:
-    "Uji coba AI Bot Simulator interaktif yang terhubung langsung ke Unlimited Chat AI. Coba interaksi cerdas secara real-time.",
-  openGraph: {
-    title: "AI Bot Simulator (Unlimited AI) — DevPortfolio",
+export async function generateMetadata() {
+  const site = await getSiteSettingsSafe();
+  const title = `AI Bot Simulator (Unlimited AI) — ${site.name}`;
+  return {
+    title,
     description:
-      "Uji coba AI Bot Simulator interaktif yang terhubung langsung ke Unlimited Chat AI.",
-  },
-};
+      "Uji coba AI Bot Simulator interaktif yang terhubung langsung ke Unlimited Chat AI. Coba interaksi cerdas secara real-time.",
+    openGraph: {
+      title,
+      description:
+        "Uji coba AI Bot Simulator interaktif yang terhubung langsung ke Unlimited Chat AI.",
+    },
+  };
+}
 
 export default function BotPage() {
   return <BotClient />;

@@ -16,7 +16,7 @@ const AIAssistant = dynamic(() => import("./AIAssistant"), {
   ssr: false,
 });
 
-export default function ClientProviders({ children }) {
+export default function ClientProviders({ children, initialSettings }) {
   const pathname = usePathname();
   const [isReady, setIsReady] = useState(false);
 
@@ -36,7 +36,7 @@ export default function ClientProviders({ children }) {
 
   return (
     <ThemeProvider>
-    <SiteSettingsProvider>
+    <SiteSettingsProvider initialSettings={initialSettings}>
     <SmoothScroll>
       <ScrollProgress />
       {pathname !== "/aiko" && <Navbar />}

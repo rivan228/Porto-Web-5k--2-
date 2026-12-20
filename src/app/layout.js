@@ -137,7 +137,7 @@ export default async function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <ClientProviders>{children}</ClientProviders>
+        <ClientProviders initialSettings={site}>{children}</ClientProviders>
         <Suspense fallback={null}>
           <ProjectPrefetcher />
         </Suspense>
