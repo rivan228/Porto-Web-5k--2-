@@ -67,7 +67,7 @@ run(bin("esbuild"), [
   "--format=esm",
   "--target=es2022",
   ...externals.map((e) => `--external:${e}`),
-  "--banner:js=import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);",
+  "--banner:js=import { createRequire } from 'node:module'; const require = createRequire('file:///_worker.js');",
   `--outfile=${path.join(outDir, "_worker.js")}`,
 ]);
 // Jaga-jaga: tidak boleh ada require eksternal non-builtin tersisa
