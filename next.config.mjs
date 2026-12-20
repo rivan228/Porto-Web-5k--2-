@@ -20,6 +20,7 @@ const CSP_DIRECTIVES = {
     "https://cdnjs.cloudflare.com",
     "https://va.vercel-scripts.com",
     "https://cubism.live2d.com", // Cubism Core SDK, loaded by the Aiko Live2D stage
+    "https://challenges.cloudflare.com", // Turnstile widget
   ],
   "style-src": [
     "'self'",
@@ -52,6 +53,7 @@ const CSP_DIRECTIVES = {
     "'self'",
     "https://www.google.com", // Google Maps embed on the contact page
     "https://maps.google.com",
+    "https://challenges.cloudflare.com", // Turnstile iframe
   ],
   "frame-ancestors": ["*"],
   "base-uri": ["'self'"],

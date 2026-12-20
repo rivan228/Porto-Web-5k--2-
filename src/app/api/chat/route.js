@@ -2,6 +2,7 @@ import { getGithubStats, getProjects, getRecentActivitySummary } from "@/lib/git
 import { streamUnlimitedAI } from "@/lib/unlimitedai";
 import config from "@/lib/config";
 import { rateLimit, getClientIdentifier } from "@/lib/rateLimit";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { NextResponse } from "next/server";
 
 const MAX_MESSAGE_LENGTH = 2000;
@@ -100,7 +101,11 @@ export async function POST(req) {
       );
     }
 
-    const { messages, mood } = body || {};
+    const { messages, mood, turnstileToken } = body || {};
+    const ts = await verifyTurnstile(turnstileToken, req);
+    if (!ts.ok) {
+      return NextResponse.json({ error: "Verifikasi Turnstile gagal, centang lagi ya." }, { status: 403 });
+    }
 
     if (!Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json(

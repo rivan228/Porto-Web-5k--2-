@@ -12,7 +12,8 @@
     "lint": "eslint",
     "build:cf": "opennextjs-cloudflare build",
     "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.24.0",

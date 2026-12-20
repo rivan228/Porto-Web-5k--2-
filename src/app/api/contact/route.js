@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { rateLimit, getClientIdentifier } from "@/lib/rateLimit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254; // RFC 5321 max
@@ -51,7 +52,11 @@ export async function POST(req) {
       );
     }
 
-    const { name, email, message } = body || {};
+    const { name, email, message, turnstileToken } = body || {};
+    const ts = await verifyTurnstile(turnstileToken, req);
+    if (!ts.ok) {
+      return NextResponse.json({ error: "Verifikasi Turnstile gagal, centang lagi ya." }, { status: 403 });
+    }
 
     if (
       typeof name !== "string" ||

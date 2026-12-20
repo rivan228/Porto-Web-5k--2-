@@ -7,6 +7,7 @@ import PageTransition from "@/components/PageTransition";
 import MagneticButton from "@/components/MagneticButton";
 import styles from "./page.module.css";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
 
 
 export default function Contact() {
@@ -39,6 +40,8 @@ export default function Contact() {
   }, []);
 
   const [status, setStatus] = useState("idle");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [errorMsg, setErrorMsg] = useState("");
   const [cooldown, setCooldown] = useState(() => {
     if (typeof window !== "undefined") {
@@ -86,16 +89,23 @@ export default function Contact() {
       return;
     }
 
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setErrorMsg("Centang verifikasi Turnstile dulu ya.");
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 5000);
+      return;
+    }
     setStatus("sending");
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, turnstileToken }),
       });
 
       const data = await response.json();
+      setTurnstileToken(""); setTurnstileReset((n) => n + 1);
 
       if (response.ok) {
         setStatus("success");
@@ -435,6 +445,7 @@ export default function Contact() {
                   </label>
                 </div>
 
+                <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
                 <div className={styles.btnWrapper}>
                   <MagneticButton>
                     <button

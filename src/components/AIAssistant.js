@@ -9,6 +9,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import styles from "./AIAssistant.module.css";
 import config from "@/lib/config";
+import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
 
 export default function AIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,6 +59,8 @@ export default function AIAssistant() {
   };
 
   const [input, setInput] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [streamingText, setStreamingText] = useState("");
   const [isMobile, setIsMobile] = useState(false);
@@ -205,6 +208,10 @@ export default function AIAssistant() {
   const sendMessage = async (messageText) => {
     const content = messageText || input;
     if (!content.trim() || isLoading) return;
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setMessages((prev) => [...prev, { role: "assistant", content: "Centang verifikasi Turnstile dulu ya sebelum ngobrol.", timestamp: new Date().toISOString() }]);
+      return;
+    }
 
     lastSentRef.current = Date.now();
 
@@ -227,6 +234,7 @@ export default function AIAssistant() {
           messages: newMessages
             .slice(-10)
             .map(({ role, content }) => ({ role, content })),
+          turnstileToken,
         }),
       });
 
@@ -238,6 +246,7 @@ export default function AIAssistant() {
         );
       }
 
+      setTurnstileToken(""); setTurnstileReset((n) => n + 1);
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
 
@@ -830,6 +839,7 @@ export default function AIAssistant() {
                   </button>
                 ))}
               </div>
+              <TurnstileWidget onToken={setTurnstileToken} resetKey={turnstileReset} />
               <form
                 id="ai-chat-form"
                 className={styles.inputArea}
