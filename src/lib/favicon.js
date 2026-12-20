@@ -44,6 +44,27 @@ function extensionOf(url) {
   return match ? match[1].toLowerCase() : "";
 }
 
+/**
+ * Cache-bust favicon: browser (terutama Chrome Android) menyimpan
+ * favicon per origin sangat lama dan mengabaikan perubahan href bila
+ * URL-nya sama. Tambahkan versi dari hash URL gambar supaya setiap
+ * ganti logo lewat bot, href ikon ikut berubah dan browser mengambil
+ * gambar baru. Hash deterministik: URL sama -> versi sama.
+ */
+function faviconVersion(url) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < url.length; i++) {
+    hash ^= url.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+function withVersion(url) {
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}v=${faviconVersion(url)}`;
+}
+
 function cleanCandidate(value) {
   if (typeof value !== "string") return null;
   const url = value.trim();
@@ -65,7 +86,7 @@ function cleanCandidate(value) {
   if (NON_IMAGE_EXTENSIONS.has(ext)) return null;
   // Tanpa ekstensi tetap diterima (mis. URL avatar GitHub / CDN),
   // browser menentukan formatnya dari isi file.
-  return { url, type: IMAGE_TYPES[ext] || undefined, dynamic: true };
+  return { url: withVersion(url), type: IMAGE_TYPES[ext] || undefined, dynamic: true };
 }
 
 /** Favicon efektif: settings.logo, fallback settings.avatar, lalu statis. */
@@ -78,12 +99,13 @@ export function resolveSiteFavicon(site) {
 }
 
 /**
- * Apple touch icon: gambar dinamis hanya bila format raster yang
- * didukung iOS; svg/ico/tanpa ekstensi jatuh ke file statis.
+ * Apple touch icon: selalu gambar yang sama persis dengan favicon
+ * dinamis (termasuk query versi cache-bust) supaya tidak ada ikon
+ * statis pesaing yang dipilih browser. Hanya bila tidak ada gambar
+ * dinamis sama sekali, pakai file statis.
  */
 export function resolveAppleIcon(favicon) {
-  const rasterTypes = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"];
-  if (favicon?.dynamic && rasterTypes.includes(favicon.type)) {
+  if (favicon?.dynamic) {
     return { url: favicon.url, type: favicon.type, sizes: "any" };
   }
   return STATIC_APPLE_ICON;
@@ -96,12 +118,7 @@ export function faviconMetadata(site) {
 
   if (!favicon.dynamic) {
     return {
-      icon: [
-        { url: "/favicon.ico", type: "image/x-icon", sizes: "any" },
-        { url: "/icon.png", type: "image/png", sizes: "32x32" },
-        { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-        { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-      ],
+      icon: [{ url: "/favicon.ico", type: "image/x-icon", sizes: "any" }],
       apple: [STATIC_APPLE_ICON],
       shortcut: "/favicon.ico",
     };

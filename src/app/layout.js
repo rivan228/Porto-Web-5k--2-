@@ -112,9 +112,7 @@ export default async function RootLayout({ children }) {
     <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="icon" href={favicon.url} type={favicon.type} sizes="any" />
-        {!favicon.dynamic && (
-          <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
-        )}
+        <link rel="shortcut icon" href={favicon.url} type={favicon.type} />
         <link
           rel="apple-touch-icon"
           href={appleIcon.url}
