@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import Navbar from "./Navbar";
 const Footer = dynamic(() => import("./Footer"));
-const SmoothScroll = dynamic(() => import("./SmoothScroll"), { ssr: false });
+const SmoothScroll = dynamic(() => import("./SmoothScroll"));
 import ScrollProgress from "./ScrollProgress";
 import PageTransition from "./PageTransition";
 import { ThemeProvider } from "./ThemeProvider";
