@@ -2,37 +2,20 @@
 
 import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
-import { motion } from "framer-motion";
-import ProjectCard from "@/components/ProjectCard";
+import dynamic from "next/dynamic";
+const ProjectCard = dynamic(() => import("@/components/ProjectCard"));
 import ScrollReveal from "@/components/ScrollReveal";
 import SectionHeader from "@/components/SectionHeader";
 import ProjectSkeleton from "@/components/ProjectSkeleton";
 
 import MagneticButton from "@/components/MagneticButton";
-import SragenLocationCard from "@/components/SragenLocationCard";
+const SragenLocationCard = dynamic(() => import("@/components/SragenLocationCard"));
 import { getFeaturedProjects, toDynamicProjectCard } from "@/lib/data";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
 import styles from "./page.module.css";
 import { getProjects } from "@/lib/github";
 import { chipColorFor } from "@/lib/chipColor";
 
-const stagger = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-  },
-};
 
 export default function Home() {
   const site = useSiteSettings();
@@ -166,36 +149,31 @@ export default function Home() {
         <div className={styles.heroGlowRight} aria-hidden="true" />
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <div className={styles.heroLayout}>
-            <motion.div
-              className={styles.content}
-              variants={stagger}
-              initial="hidden"
-              animate="visible"
-            >
-              <motion.div variants={fadeUp}>
+            <div className={styles.content}>
+              <div>
                 <Link href="/about" className={styles.heroBadge} style={{ textDecoration: "none" }}>
                   <span className={styles.badgePulse} />
                   <span>{site.heroBadge}</span>
                   <span className={styles.badgeArrow}>→</span>
                 </Link>
-              </motion.div>
+              </div>
 
-              <motion.h1 className={styles.title} variants={fadeUp}>
+              <h1 className={styles.title}>
                 {site.heroGreeting} <span className={styles.titleAccent}>{site.name}</span>
-              </motion.h1>
+              </h1>
 
-              <motion.h2 className={styles.titleSub} variants={fadeUp}>
+              <h2 className={styles.titleSub}>
                 <span className={isSelecting ? styles.selecting : ""}>
                   {typewriterText}
                 </span>
                 <span className={styles.cursor}>|</span>
-              </motion.h2>
+              </h2>
 
-              <motion.p className={styles.subtitle} variants={fadeUp}>
+              <p className={styles.subtitle}>
                 {site.bio}
-              </motion.p>
+              </p>
 
-              <motion.div className={styles.ctas} variants={fadeUp}>
+              <div className={styles.ctas}>
                 <MagneticButton>
                   <Link href="/projects" className={styles.ctaPrimary}>
                     <span>Lihat Proyek</span>
@@ -223,19 +201,10 @@ export default function Home() {
                   <i className="fa-brands fa-github" aria-hidden="true" />
                   <span>GitHub</span>
                 </a>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
-            <motion.div
-              className={styles.heroVisual}
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{
-                delay: 0.3,
-                duration: 0.7,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
+            <div className={styles.heroVisual}>
               <div className={styles.terminal}>
                 <div className={styles.terminalBar}>
                   <span className={styles.dot} data-c="red" />
@@ -276,19 +245,14 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
-        <motion.div
-          className={styles.scrollIndicator}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-        >
+        <div className={styles.scrollIndicator}>
           <span>GULIR KE BAWAH</span>
           <div className={styles.chevron} />
-        </motion.div>
+        </div>
       </section>
 
       <section className={styles.featured}>

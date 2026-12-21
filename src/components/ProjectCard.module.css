@@ -74,7 +74,7 @@
 }
 
 .card:hover .number {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .header {
@@ -95,7 +95,7 @@
 }
 
 .card:hover .title {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .languageBox {
@@ -118,7 +118,7 @@
 }
 
 .card:hover .arrow {
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translate(3px, -3px);
 }
 
@@ -166,7 +166,7 @@
 }
 
 .previewBadge {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.76rem;
   font-weight: 600;
   padding: 3px 8px;

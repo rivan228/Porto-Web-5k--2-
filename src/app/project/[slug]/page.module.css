@@ -23,7 +23,7 @@
 }
 
 .backLink:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .card {
@@ -189,6 +189,6 @@
 
 .secondaryButton:hover {
   border-color: var(--border-hover);
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translateY(-2px);
 }

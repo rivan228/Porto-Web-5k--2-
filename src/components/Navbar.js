@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import styles from "./Navbar.module.css";
 import { useSiteSettings } from "./SiteSettingsProvider";
 import { useTheme } from "./ThemeProvider";
@@ -41,7 +41,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
+      <m.header
         className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}
       >
         <div className={styles.inner}>
@@ -110,11 +110,11 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </m.header>
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <m.div
             className={styles.mobileMenu}
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -122,7 +122,7 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
           >
             {links.map((link, i) => (
-              <motion.div
+              <m.div
                 key={link.href}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -134,10 +134,10 @@ export default function Navbar() {
                 >
                   {link.label}
                 </Link>
-              </motion.div>
+              </m.div>
             ))}
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: links.length * 0.05, duration: 0.3 }}
@@ -153,8 +153,8 @@ export default function Navbar() {
                 <i className="fa-brands fa-github" aria-hidden="true" />
                 <span>GitHub {site.handle}</span>
               </a>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

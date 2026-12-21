@@ -117,7 +117,7 @@
 
 .badgeArrow {
   font-size: 0.85rem;
-  color: var(--accent);
+  color: var(--accent-text);
   transition: transform var(--duration-fast) var(--ease-smooth);
 }
 
@@ -325,7 +325,7 @@
 }
 
 .terminalPrompt {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
 
@@ -363,7 +363,7 @@
 }
 
 .cursor {
-  color: var(--accent);
+  color: var(--accent-text);
   animation: blink 0.9s step-end infinite;
   margin-left: 2px;
 }
@@ -443,7 +443,7 @@
 .viewAll {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   transition: all var(--duration-fast) var(--ease-smooth);
   display: inline-flex;
   align-items: center;

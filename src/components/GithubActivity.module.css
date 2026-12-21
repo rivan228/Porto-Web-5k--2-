@@ -49,7 +49,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 1.35rem;
   flex-shrink: 0;
 }
@@ -80,7 +80,7 @@
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-dim);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
@@ -113,7 +113,7 @@
 
 .viewGhBtn:hover {
   border-color: var(--border-hover);
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translateY(-1px);
 }
 
@@ -165,7 +165,7 @@
 }
 
 .statLabel i {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .statNum {
@@ -212,7 +212,7 @@
 }
 
 .heatmapTitle i {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .legend {
@@ -284,7 +284,7 @@
 }
 
 .recentTitle i {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .reposGrid {
@@ -347,7 +347,7 @@
 }
 
 .repoName i {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.8rem;
   flex-shrink: 0;
 }
@@ -403,7 +403,7 @@
 .repoLink {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   white-space: nowrap;
 }

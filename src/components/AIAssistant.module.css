@@ -386,7 +386,7 @@
 }
 
 .copyBtn:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(var(--accent-rgb), 0.08);
 }
 
@@ -462,7 +462,7 @@
 
 .projectLink:hover {
   background: rgba(var(--accent-rgb), 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: rgba(var(--accent-rgb), 0.3);
 }
 
@@ -928,7 +928,7 @@
 
 .messageContent a:hover {
   border-bottom-color: rgba(var(--accent-rgb), 0.6);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .messageContent ul,

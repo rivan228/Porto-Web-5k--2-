@@ -44,7 +44,7 @@
 }
 
 .link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-dim);
 }
 
@@ -65,7 +65,7 @@
 }
 
 .backTop:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--border-hover);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);

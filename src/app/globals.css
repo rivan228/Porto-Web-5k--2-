@@ -9,10 +9,11 @@
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-tertiary: #64748b;
+  --text-tertiary: #7d8da6;
 
   /* Modern High-End SaaS Indigo / Electric Violet Accent */
-  --accent: #6366f1;
+  --accent: #5b5ef0;
+  --accent-text: #818cf8;
   --accent-hover: #4f46e5;
   --accent-dim: rgba(99, 102, 241, 0.12);
   --accent-rgb: 99, 102, 241;
@@ -96,6 +97,7 @@
 
   /* Modern Linear/Stripe SaaS Indigo Primary */
   --accent: #4f46e5;
+  --accent-text: #4338ca;
   --accent-hover: #4338ca;
   --accent-dim: rgba(79, 70, 229, 0.08);
   --accent-rgb: 79, 70, 229;
@@ -233,7 +235,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-dim);
   padding: 4px 12px;
   border-radius: var(--radius-full);

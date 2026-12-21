@@ -66,7 +66,7 @@
 }
 
 .logo:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .nav {
@@ -144,7 +144,7 @@
 
 .githubBtn:hover {
   border-color: var(--border-hover);
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -165,7 +165,7 @@
 }
 
 .themeToggle:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   border-color: var(--border-hover);
   transform: translateY(-1px) rotate(15deg);
 }
@@ -245,6 +245,6 @@
 
 .mobileLink:hover,
 .mobileLink.active {
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-dim);
 }

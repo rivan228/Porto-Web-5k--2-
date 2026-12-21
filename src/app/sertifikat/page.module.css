@@ -101,7 +101,7 @@
 .issuer {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .date {
@@ -130,7 +130,7 @@
 .linkBadge {
   align-self: flex-start;
   margin-top: auto;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.76rem;
   font-weight: 600;
   padding: 3px 8px;
@@ -162,7 +162,7 @@
 
 .empty > i {
   font-size: 2.4rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .empty h2 {
@@ -178,6 +178,6 @@
 }
 
 .empty a {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }

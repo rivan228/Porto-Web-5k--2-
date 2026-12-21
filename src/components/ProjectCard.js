@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Image from "next/image";
 import styles from "./ProjectCard.module.css";
 import { chipColorFor } from "@/lib/chipColor";
@@ -13,7 +13,7 @@ export default function ProjectCard({ project, index = 0 }) {
   const label =
     project.category ||
     (project.language !== "Unknown" ? project.language : null);
-  const Card = href ? motion.a : motion.div;
+  const Card = href ? m.a : m.div;
 
   return (
     <Card

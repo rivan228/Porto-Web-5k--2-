@@ -1,10 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import Navbar from "./Navbar";
-import Footer from "./Footer";
-import SmoothScroll from "./SmoothScroll";
+const Footer = dynamic(() => import("./Footer"));
+const SmoothScroll = dynamic(() => import("./SmoothScroll"), { ssr: false });
 import ScrollProgress from "./ScrollProgress";
 import PageTransition from "./PageTransition";
 import { ThemeProvider } from "./ThemeProvider";
@@ -29,12 +29,13 @@ export default function ClientProviders({ children, initialSettings }) {
       const timer = setTimeout(() => {
         setIsReady(true);
         sessionStorage.setItem("assistant_introduced", "true");
-      }, 1500);
+      }, 6000);
       return () => clearTimeout(timer);
     }
   }, []);
 
   return (
+    <LazyMotion features={domAnimation}>
     <ThemeProvider>
     <SiteSettingsProvider initialSettings={initialSettings}>
     <SmoothScroll>
@@ -52,7 +53,7 @@ export default function ClientProviders({ children, initialSettings }) {
       <div style={{ position: "relative", zIndex: 9999 }}>
         <AnimatePresence>
           {isReady && pathname !== "/aiko" && (
-            <motion.div
+            <m.div
               key="ai-assistant-wrapper"
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -67,7 +68,7 @@ export default function ClientProviders({ children, initialSettings }) {
               <div style={{ pointerEvents: "auto" }}>
                 <AIAssistant />
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>
@@ -76,5 +77,6 @@ export default function ClientProviders({ children, initialSettings }) {
     </SmoothScroll>
     </SiteSettingsProvider>
     </ThemeProvider>
+    </LazyMotion>
   );
 }

@@ -45,7 +45,7 @@
 
 .chevronOpen {
   transform: rotate(180deg);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .panel {
@@ -90,13 +90,13 @@
 
 .optionActive {
   background: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
 .checkIcon {
   font-size: 0.75rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* scrollbar biar konsisten sama tema gelap */

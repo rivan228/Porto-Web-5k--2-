@@ -119,8 +119,8 @@
 }
 
 .emailLink:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 .socialGrid {
@@ -171,7 +171,7 @@
   background: var(--accent-dim);
   border-radius: var(--radius-md);
   font-size: 1.1rem;
-  color: var(--accent);
+  color: var(--accent-text);
   transition:
     background var(--duration-normal) var(--ease-smooth),
     color var(--duration-normal) var(--ease-smooth);
@@ -218,7 +218,7 @@
 }
 
 .socialCard:hover .socialArrow {
-  color: var(--accent);
+  color: var(--accent-text);
   transform: translate(3px, -3px);
 }
 
@@ -285,7 +285,7 @@
 }
 
 .labelPrefix {
-  color: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-weight: 700;
 }
@@ -313,7 +313,7 @@
 .inputGroup input:focus,
 .inputGroup textarea:focus {
   outline: none;
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--accent-text);
 }
 
 .inputGroup input:-webkit-autofill,
@@ -352,7 +352,7 @@
 .inputGroup textarea:autofill ~ label,
 .inputGroup textarea:-webkit-autofill ~ label {
   transform: translateY(-26px) scale(0.8);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .btnWrapper {
@@ -446,7 +446,7 @@
 .faqHeader {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 20px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -498,7 +498,7 @@
 
 .active .faqIcon {
   transform: rotate(45deg);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .faqAnswer {
@@ -538,7 +538,7 @@
 }
 
 .activeTab {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .activeTab:after {

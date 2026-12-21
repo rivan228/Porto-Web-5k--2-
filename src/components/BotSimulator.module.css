@@ -78,7 +78,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -281,7 +281,7 @@
   height: 1.1em;
   vertical-align: -2px;
   margin-left: 3px;
-  background-color: var(--accent);
+  background-color: var(--accent-text);
   box-shadow: 0 0 8px var(--accent);
   border-radius: 1px;
   animation: cursorBlink 0.9s infinite ease-in-out;
@@ -447,8 +447,8 @@
 
 .quickBtn:hover {
   background: var(--accent-dim);
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 .inputArea {
@@ -474,7 +474,7 @@
 }
 
 .chatInput:focus {
-  border-color: var(--accent);
+  border-color: var(--accent-text);
 }
 
 .chatInput::placeholder {
