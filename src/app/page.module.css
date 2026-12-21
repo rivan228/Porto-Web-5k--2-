@@ -309,6 +309,7 @@
   letter-spacing: 0.03em;
   /* --text-secondary: kontras ≥6,8 di tema terang & gelap (≥4,5). */
   color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .terminalBody {
@@ -316,6 +317,17 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  /* Tinggi akhir terminal dikunci sebagai lantai per breakpoint supaya
+     swap webfont mono tidak menggeser konten di bawahnya (CLS).
+     <421px: baris location membungkus 2 baris; >=421px: 1 baris.
+     Nilai = tinggi render final saat ini, tampilan tidak berubah. */
+  min-height: 365px;
+}
+
+@media (min-width: 421px) {
+  .terminalBody {
+    min-height: 341px;
+  }
 }
 
 .terminalLine {
@@ -329,6 +341,7 @@
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-tertiary);
+  line-height: 1.6;
 }
 
 .terminalPrompt {
@@ -342,6 +355,7 @@
   font-weight: 600;
   color: var(--text-primary);
   word-break: break-word;
+  line-height: 1.6;
 }
 
 .terminalChips {
@@ -360,6 +374,7 @@
   padding: 3px 10px;
   border-radius: var(--radius-sm);
   letter-spacing: 0.02em;
+  line-height: 1.6;
 }
 
 .selecting {

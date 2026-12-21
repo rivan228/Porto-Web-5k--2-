@@ -3,7 +3,9 @@ import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], weight: ["300","400","500","600","700"], display: "swap", variable: "--font-inter" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500","600","700","800"], display: "swap", variable: "--font-jakarta" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400","500","600","700"], display: "swap", variable: "--font-jetbrains", preload: false });
+// Preload: font mono dipakai terminal hero di atas fold; tanpa preload
+// swap-nya terlambat dan menggeser tinggi terminal (CLS).
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400","500","600","700"], display: "swap", variable: "--font-jetbrains" });
 import ClientProviders from "@/components/ClientProviders";
 const Analytics = () => null;
 import config from "@/lib/config";
