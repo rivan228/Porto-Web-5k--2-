@@ -25,13 +25,9 @@ const CSP_DIRECTIVES = {
   "style-src": [
     "'self'",
     "'unsafe-inline'", // required by CSS-in-JS / styled-jsx output and Font Awesome CSS
-    "https://fonts.googleapis.com",
-    "https://cdnjs.cloudflare.com",
   ],
   "font-src": [
     "'self'",
-    "https://fonts.gstatic.com",
-    "https://cdnjs.cloudflare.com",
     "data:",
   ],
   "img-src": [

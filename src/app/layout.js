@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./font-awesome-subset.css";
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], weight: ["300","400","500","600","700"], display: "swap", variable: "--font-inter" });
@@ -126,21 +127,6 @@ export default async function RootLayout({ children }) {
           type={appleIcon.type}
           sizes={appleIcon.sizes}
         />
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
-        <link
-          id="font-awesome-css"
-          rel="preload"
-          as="style"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var l=document.getElementById("font-awesome-css");function a(){l.rel="stylesheet";}if(l.sheet){a();}else{l.addEventListener("load",a);}})();`,
-          }}
-        />
-        <noscript>
-          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-        </noscript>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <script
           id="theme-init"

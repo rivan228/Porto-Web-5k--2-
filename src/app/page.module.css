@@ -58,8 +58,17 @@
 
 @media (min-width: 1024px) {
   .heroLayout {
-    flex-direction: row;
-    gap: 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+    align-items: center;
+    gap: 56px;
+  }
+  .heroVisual {
+    width: auto;
+    min-width: 0;
+  }
+  .content {
+    min-width: 0;
   }
 }
 
@@ -70,6 +79,7 @@
 
 .heroBadge {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 10px;
   font-family: var(--font-body);
