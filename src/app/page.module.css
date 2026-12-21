@@ -20,11 +20,15 @@
   filter: blur(80px);
   pointer-events: none;
   z-index: 0;
+  contain: paint;
+  transform: translateZ(0);
 }
 
 .heroGlowRight {
   position: absolute;
-  top: 15%;
+  /* Posisi piksel tetap (bukan % tinggi hero) supaya glow tidak bergeser
+     saat tinggi hero berubah karena font/konten termuat (CLS). */
+  top: 110px;
   right: -100px;
   width: 450px;
   height: 450px;
@@ -33,6 +37,8 @@
   filter: blur(80px);
   pointer-events: none;
   z-index: 0;
+  contain: paint;
+  transform: translateZ(0);
 }
 
 @media (min-width: 1024px) {
@@ -301,7 +307,8 @@
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: var(--text-tertiary);
+  /* --text-secondary: kontras ≥6,8 di tema terang & gelap (≥4,5). */
+  color: var(--text-secondary);
 }
 
 .terminalBody {
@@ -366,6 +373,12 @@
   color: var(--accent-text);
   animation: blink 0.9s step-end infinite;
   margin-left: 2px;
+  /* Ruang tetap + font sistem: lebar kursor tidak berubah saat webfont
+     selesai termuat, jadi tidak menyumbang layout shift. */
+  display: inline-block;
+  width: 0.6em;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @keyframes blink {
