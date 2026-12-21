@@ -17,7 +17,6 @@ const CSP_DIRECTIVES = {
     "'unsafe-inline'", // required for Next.js inline bootstrap + our theme-init script
     "'unsafe-eval'", // required for React dev mode, callstack reconstruction, and Pixi/Live2D
     "'wasm-unsafe-eval'", // Cubism Core is a WebAssembly binary, needs this to compile/run
-    "https://cdnjs.cloudflare.com",
     "https://va.vercel-scripts.com",
     "https://cubism.live2d.com", // Cubism Core SDK, loaded by the Aiko Live2D stage
     "https://challenges.cloudflare.com", // Turnstile widget
@@ -51,7 +50,7 @@ const CSP_DIRECTIVES = {
     "https://maps.google.com",
     "https://challenges.cloudflare.com", // Turnstile iframe
   ],
-  "frame-ancestors": ["*"],
+  "frame-ancestors": ["'self'"], // situs lain tidak boleh embed portofolio ini
   "base-uri": ["'self'"],
   "form-action": ["'self'"],
   "object-src": ["'none'"],
@@ -64,6 +63,7 @@ const cspString = Object.entries(CSP_DIRECTIVES)
 const securityHeaders = [
   { key: "Content-Security-Policy", value: cspString },
   { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "X-XSS-Protection", value: "1; mode=block" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
