@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import styles from "./SragenLocationCard.module.css";
 import { useSiteSettings } from "./SiteSettingsProvider";
+import LazyMap from "./LazyMap";
 
 export default function SragenLocationCard() {
   const site = useSiteSettings();
@@ -100,13 +101,10 @@ export default function SragenLocationCard() {
       {/* Map Graphic / Real Map Embed */}
       {mapMode === "interactive" && !iframeError ? (
         <div className={styles.realMapContainer}>
-          <iframe
+          <LazyMap
             src={embedMapUrl}
             title={`Peta lokasi ${site.location}`}
             className={styles.mapIframe}
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
             onLoad={() => setIframeError(false)}
             onError={() => setIframeError(true)}
             style={{ border: 0 }}

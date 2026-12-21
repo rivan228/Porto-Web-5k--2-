@@ -83,7 +83,8 @@ const securityHeaders = [
 
 const nextConfig = {
   output: "standalone",
-  poweredByHeader: false, // don't advertise "X-Powered-By: Next.js" to attackers
+  poweredByHeader: false,
+  images: { remotePatterns: [{ protocol: "https", hostname: "**" }] }, // don't advertise "X-Powered-By: Next.js" to attackers
   async headers() {
     return [
       {

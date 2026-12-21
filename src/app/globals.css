@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
-
 :root,
 :root[data-theme="dark"] {
   --bg-primary-rgb: 10, 12, 20;
@@ -53,9 +51,9 @@
 
   --grid-opacity: 0.035;
 
-  --font-heading: "Plus Jakarta Sans", "Inter", sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-heading: var(--font-jakarta), var(--font-inter), sans-serif;
+  --font-body: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
 
   --max-width: 1280px;
   --nav-height: 72px;
@@ -94,7 +92,7 @@
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-tertiary: #94a3b8;
+  --text-tertiary: #64748b;
 
   /* Modern Linear/Stripe SaaS Indigo Primary */
   --accent: #4f46e5;
@@ -103,16 +101,16 @@
   --accent-rgb: 79, 70, 229;
   --accent-ink: #ffffff;
 
-  --accent-secondary: #0284c7;
+  --accent-secondary: #0369a1;
   --accent-secondary-dim: rgba(2, 132, 199, 0.08);
-  --success: #059669;
+  --success: #047857;
   --success-dim: rgba(5, 150, 105, 0.08);
 
-  --chip-blue: #0284c7;
-  --chip-pink: #db2777;
-  --chip-green: #059669;
+  --chip-blue: #0369a1;
+  --chip-pink: #be185d;
+  --chip-green: #047857;
   --chip-purple: #7c3aed;
-  --chip-orange: #ea580c;
+  --chip-orange: #c2410c;
 
   --border: rgba(15, 23, 42, 0.08);
   --border-hover: rgba(79, 70, 229, 0.3);

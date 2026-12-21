@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./Navbar.module.css";
@@ -45,9 +46,10 @@ export default function Navbar() {
       >
         <div className={styles.inner}>
           <Link href="/" className={styles.logo}>
-            <img
+            <Image
               src={site.logo}
-              alt={site.name}
+              alt=""
+              sizes="28px"
               className={styles.logoIcon}
               width={28}
               height={28}

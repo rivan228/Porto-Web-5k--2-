@@ -83,17 +83,14 @@ export default function LiveStatusCard() {
 
         <div className={styles.profileSection}>
           <div className={styles.avatarWrapper}>
-            {site.avatar ? (
-              <img src={avatarSrc} alt={site.name} className={styles.avatar} />
-            ) : (
-              <Image
-                src={avatarSrc}
-                alt={site.name}
-                width={48}
-                height={48}
-                className={styles.avatar}
-              />
-            )}
+            <Image
+              src={avatarSrc}
+              alt=""
+              width={48}
+              height={48}
+              sizes="48px"
+              className={styles.avatar}
+            />
           </div>
           <div className={styles.info}>
             <p className={styles.name}>{site.name}</p>

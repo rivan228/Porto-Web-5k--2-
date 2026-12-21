@@ -1,4 +1,9 @@
 import "./globals.css";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], weight: ["300","400","500","600","700"], display: "swap", variable: "--font-inter" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500","600","700","800"], display: "swap", variable: "--font-jakarta" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400","500","600","700"], display: "swap", variable: "--font-jetbrains", preload: false });
 import ClientProviders from "@/components/ClientProviders";
 const Analytics = () => null;
 import config from "@/lib/config";
@@ -109,7 +114,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable}`}>
       <head>
         <link rel="icon" href={favicon.url} type={favicon.type} sizes="any" />
         <link rel="shortcut icon" href={favicon.url} type={favicon.type} />
@@ -119,10 +124,21 @@ export default async function RootLayout({ children }) {
           type={appleIcon.type}
           sizes={appleIcon.sizes}
         />
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <link
-          rel="stylesheet"
+          id="font-awesome-css"
+          rel="preload"
+          as="style"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var l=document.getElementById("font-awesome-css");function a(){l.rel="stylesheet";}if(l.sheet){a();}else{l.addEventListener("load",a);}})();`,
+          }}
+        />
+        <noscript>
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+        </noscript>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <script
           id="theme-init"

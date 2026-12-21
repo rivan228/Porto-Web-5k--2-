@@ -7,6 +7,7 @@ import PageTransition from "@/components/PageTransition";
 import MagneticButton from "@/components/MagneticButton";
 import styles from "./page.module.css";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
+import LazyMap from "@/components/LazyMap";
 import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
 
 
@@ -298,7 +299,7 @@ export default function Contact() {
 
                         {/* Google Maps Embed */}
                         <div style={{ position: "relative", width: "100%", height: "220px", background: "var(--bg-secondary)" }}>
-                          <iframe
+                          <LazyMap
                             src={`https://www.google.com/maps?q=${encodeURIComponent(site.location)}&z=13&output=embed`}
                             title={`Peta lokasi ${site.location}`}
                             style={{
@@ -307,9 +308,6 @@ export default function Contact() {
                               display: "block",
                               border: 0,
                             }}
-                            loading="lazy"
-                            allowFullScreen
-                            referrerPolicy="no-referrer-when-downgrade"
                           />
                         </div>
                       </div>
