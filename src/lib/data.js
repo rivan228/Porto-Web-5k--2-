@@ -34,6 +34,16 @@ const projects = [
 // Tambahkan project manual di sini. Simpan gambar di public/projects/ lalu pakai path seperti "/projects/tugas.png".
 export const manualProjects = [
   {
+    id: "niki-cdn",
+    title: "Niki CDN",
+    description:
+      "Layanan upload file & paste teks dengan link pendek permanen, lengkap dengan preview media dan API publik untuk tourl.",
+    language: "JavaScript",
+    tags: ["Cloudflare Workers", "JavaScript", "File Hosting", "Tools"],
+    href: "https://niki-cdn.localhost.cc",
+    featured: true,
+  },
+  {
     id: "kalkulator-bangun-datar",
     title: "Kalkulator Luas Bangun Datar",
     description:
