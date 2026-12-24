@@ -14,24 +14,22 @@ export default function SragenLocationCard() {
   const [iframeError, setIframeError] = useState(false);
 
   useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const hourFormatter = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "numeric",
+      hour12: false,
+    });
     const updateTime = () => {
+      if (document.hidden) return;
       const now = new Date();
-      const options = {
-        timeZone: "Asia/Jakarta",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      };
-      const formatter = new Intl.DateTimeFormat("id-ID", options);
-      const time = formatter.format(now);
-      setTimeStr(`${time} WIB`);
-
-      const hourFormatter = new Intl.DateTimeFormat("id-ID", {
-        timeZone: "Asia/Jakarta",
-        hour: "numeric",
-        hour12: false,
-      });
+      setTimeStr(`${formatter.format(now)} WIB`);
       const hour = parseInt(hourFormatter.format(now), 10);
 
       if (hour >= 5 && hour < 11) {

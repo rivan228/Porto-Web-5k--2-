@@ -28,9 +28,23 @@ export default function Navbar() {
   const site = useSiteSettings();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+    let ticking = false;
+    let last = false;
+    const update = () => {
+      ticking = false;
+      const next = window.scrollY > 30;
+      if (next !== last) {
+        last = next;
+        setScrolled(next);
+      }
     };
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

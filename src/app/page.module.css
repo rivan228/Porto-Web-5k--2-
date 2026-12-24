@@ -92,7 +92,6 @@
   border-radius: var(--radius-full);
   margin-bottom: 24px;
   box-shadow: 0 4px 16px -2px rgba(99, 102, 241, 0.2);
-  backdrop-filter: blur(10px);
   transition: all var(--duration-fast) var(--ease-smooth);
 }
 
@@ -268,8 +267,7 @@
   box-shadow: var(--shadow-lift);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  backdrop-filter: blur(12px);
-  transition: all var(--duration-normal) var(--ease-smooth);
+  transition: border-color var(--duration-normal) var(--ease-smooth), box-shadow var(--duration-normal) var(--ease-smooth);
 }
 
 .terminal:hover {

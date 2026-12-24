@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import styles from "./LiveStatusCard.module.css";
 import config from "@/lib/config";
 import { useSiteSettings } from "./SiteSettingsProvider";
@@ -32,11 +32,30 @@ export default function LiveStatusCard() {
   
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const bannerVideoRef = useRef(null);
+
   useEffect(() => {
     const interval = setInterval(() => {
+      if (document.hidden) return;
       setActiveIndex((prev) => (prev + 1) % activities.length);
     }, 4000);
     return () => clearInterval(interval);
+  }, []);
+
+  // Video banner jangan terus decode saat sudah discroll lewat —
+  // itu salah satu penyebab scroll patah-patah di HP.
+  useEffect(() => {
+    const video = bannerVideoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
 
   const activity = activities[activeIndex];
@@ -51,6 +70,7 @@ export default function LiveStatusCard() {
         <div className={styles.bannerWrapper}>
           {isBannerVideo ? (
             <video
+              ref={bannerVideoRef}
               className={styles.banner}
               src={bannerSrc}
               autoPlay

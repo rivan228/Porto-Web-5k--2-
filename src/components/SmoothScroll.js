@@ -4,73 +4,73 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
+// Smooth scroll hanya untuk desktop non-sentuh. Di HP/tablet scroll
+// bawaan browser jauh lebih lancar daripada diintervensi JS.
+// Satu loop rAF saja, selalu dibatalkan saat Lenis dimatikan —
+// versi lama bisa menumpuk loop rAF tiap resize melewati breakpoint.
 export default function SmoothScroll({ children }) {
   const pathname = usePathname();
   const lenisRef = useRef(null);
 
   useEffect(() => {
-    const handleResize = () => {
-      const isMobile = window.innerWidth < 1024;
-      if (isMobile) {
-        if (lenisRef.current) {
-          lenisRef.current.destroy();
-          lenisRef.current = null;
-        }
-        return;
-      }
+    let rafId = null;
+    let resizeTimer = null;
 
-      if (!lenisRef.current) {
-        initLenis();
-      }
-    };
+    const shouldEnable = () =>
+      window.innerWidth >= 1024 &&
+      !window.matchMedia("(pointer: coarse)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const initLenis = () => {
-      if (window.innerWidth < 1024) return;
-
+    const start = () => {
+      if (lenisRef.current || !shouldEnable()) return;
       const lenis = new Lenis({
-        duration: 1.2,
+        duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 1,
         infinite: false,
       });
-
       lenisRef.current = lenis;
       window.lenis = lenis;
-
-      let rafId;
-      function raf(time) {
+      const raf = (time) => {
         lenis.raf(time);
         rafId = requestAnimationFrame(raf);
-      }
+      };
       rafId = requestAnimationFrame(raf);
-      return rafId;
     };
 
-    let rafId = initLenis();
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      if (lenisRef.current) lenisRef.current.destroy();
+    const stop = () => {
       if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      if (lenisRef.current) {
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+        window.lenis = null;
+      }
+    };
+
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (shouldEnable()) start();
+        else stop();
+      }, 150);
+    };
+
+    start();
+    window.addEventListener("resize", handleResize);
+    return () => {
+      clearTimeout(resizeTimer);
       window.removeEventListener("resize", handleResize);
-      lenisRef.current = null;
+      stop();
     };
   }, []);
 
   useEffect(() => {
     if (lenisRef.current) {
-      lenisRef.current.stop();
-
-      const timer = setTimeout(() => {
-        window.scrollTo(0, 0);
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(0, { immediate: true });
-          lenisRef.current.start();
-        }
-      }, 50);
-
-      return () => clearTimeout(timer);
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
     }
   }, [pathname]);
 

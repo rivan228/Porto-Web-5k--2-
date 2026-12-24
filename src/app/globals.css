@@ -153,7 +153,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Tanpa scroll-behavior: smooth — bentrok dengan Lenis di desktop
+     (dobel smoothing bikin scroll terasa patah-patah). */
+  background-color: var(--bg-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -165,13 +167,6 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(circle at 50% 0%, var(--accent-dim) 0%, transparent 45%),
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 100% 100%, 36px 36px, 36px 36px;
-  background-position: center top, center center, center center;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -180,10 +175,32 @@ body {
   min-height: 100svh;
   width: 100%;
   -webkit-overflow-scrolling: touch;
-  transition:
-    background-color var(--duration-normal) var(--ease-smooth),
-    color var(--duration-normal) var(--ease-smooth);
+  transition: color var(--duration-normal) var(--ease-smooth);
 }
+
+/* Grid + glow latar di layer fixed sendiri: dicat sekali lalu
+   dikomposit GPU, bukan dicat ulang tiap frame scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 50% 0%, var(--accent-dim) 0%, transparent 45%),
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  background-position: center top, center center, center center;
+  transform: translateZ(0);
+}
+
+/* Rekomendasi Lenis supaya tidak ada scroll ganda */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 a {
   color: inherit;
