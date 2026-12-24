@@ -40,6 +40,8 @@ export const manualProjects = [
       "Layanan upload file & paste teks dengan link pendek permanen, lengkap dengan preview media dan API publik untuk tourl.",
     language: "JavaScript",
     tags: ["Cloudflare Workers", "JavaScript", "File Hosting", "Tools"],
+    image: "/projects/niki-cdn-preview.svg",
+    imageAlt: "Preview Niki CDN",
     href: "https://niki-cdn.localhost.cc",
     featured: true,
   },
