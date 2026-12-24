@@ -22,7 +22,12 @@ export async function getProjects() {
     const validRepos = repos.filter(
       (repo) =>
         repo.name !== GITHUB_USERNAME &&
-        !repo.name.toLowerCase().includes("pemboy")
+        !repo.name.toLowerCase().includes("pemboy") &&
+        // Repo storage tourlgh bot (cdn1-cdn5) bukan project portofolio;
+        // namanya jangan diubah di GitHub, cukup disembunyikan di sini.
+        !/^cdn\d+$/i.test(repo.name) &&
+        // Repo arsip (Yoiki, Baileys-Wa) tidak ditampilkan.
+        !repo.archived
     );
 
     const projects = validRepos.map((repo) => {

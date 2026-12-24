@@ -123,8 +123,6 @@
   align-items: center;
   gap: 6px;
   background: rgba(var(--bg-primary-rgb), 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   padding: 5px 10px;
   border-radius: var(--radius-sm);
@@ -141,8 +139,6 @@
   align-items: center;
   gap: 5px;
   background: rgba(var(--bg-primary-rgb), 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   padding: 5px 10px;
   border-radius: var(--radius-sm);

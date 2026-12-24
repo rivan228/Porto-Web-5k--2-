@@ -12,9 +12,9 @@
 }
 
 .scrolled {
-  background: rgba(var(--bg-primary-rgb), 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* Tanpa backdrop-filter: blur navbar fixed dicat ulang tiap frame
+     scroll dan jadi sumber ghosting teks. Latar pekat, tampilan sama. */
+  background: rgba(var(--bg-primary-rgb), 0.94);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
 }
@@ -77,8 +77,6 @@
   padding: 4px 8px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 @media (min-width: 768px) {
